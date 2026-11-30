@@ -66,7 +66,7 @@ button { font: inherit; color: inherit; }
 .m-d, .p-d { display: none; }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; }
 .progress span { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
-body[data-view="overview"] .progress { display: none; }
+body[data-page="overview"] .progress { display: none; }
 @media (min-width: 1100px) {
   .bar { grid-template-columns: 1fr auto 1fr; padding: 0 44px; }
   .bar-nav { display: flex; gap: 28px; }
@@ -75,7 +75,7 @@ body[data-view="overview"] .progress { display: none; }
   .bar-right { justify-self: end; }
   .m-d, .p-d { display: inline; }
   .m-m, .p-m { display: none; }
-  body[data-view="overview"] .menu-btn { display: none; }
+  body[data-page="overview"] .menu-btn { display: none; }
 }
 
 /* menu panel: proposals (phones) and the contents of the open proposal */
@@ -330,7 +330,7 @@ details.flag > summary:hover { font-style: italic; }
 
 </style>
 </head>
-<body data-view="overview">
+<body data-page="overview">
 <header class="bar">
   <nav class="bar-nav" aria-label="Proposals"><a href="#overview" data-tab="overview">Overview</a><a href="#trip-1" data-tab="trip-1">Asia-Pacific</a><a href="#trip-2" data-tab="trip-2">Paris</a><a href="#trip-3" data-tab="trip-3">Alps</a></nav>
   <a class="brand" href="#overview">Itinerary proposals</a>
@@ -433,7 +433,7 @@ details.flag > summary:hover { font-style: italic; }
 <script>
 (function () {
   var doc = document.documentElement;
-  var views = [].slice.call(document.querySelectorAll('[data-view]'));
+  var views = [].slice.call(document.querySelectorAll('main > [data-view]'));
   var tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
   var bar = document.querySelector('.bar');
   var prog = document.querySelector('.progress span');
@@ -488,7 +488,7 @@ details.flag > summary:hover { font-style: italic; }
       else t.removeAttribute('aria-current');
     });
     tocs.forEach(function (t) { t.hidden = t.getAttribute('data-toc') !== view.id; });
-    document.body.setAttribute('data-view', view.id);
+    document.body.setAttribute('data-page', view.id);
     if (view.getAttribute('data-title')) document.title = view.getAttribute('data-title');
     active = view;
     reveal(view);
@@ -521,7 +521,7 @@ details.flag > summary:hover { font-style: italic; }
     var id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }
     var target = id ? document.getElementById(id) : null;
-    var view = target && target.closest ? target.closest('[data-view]') : null;
+    var view = target && target.closest ? target.closest('main > [data-view]') : null;
     if (!view) { view = views[0]; target = view; }
     closeMenu();
     var changed = show(view);
