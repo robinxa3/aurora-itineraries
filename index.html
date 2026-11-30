@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Itinerary proposals for Aurora</title>
+<meta name="description" content="Three itinerary proposals: Japan and Australia in June, a week in Paris in October, and Christmas in Lech.">
+<meta property="og:title" content="Itinerary proposals for Aurora">
+<meta property="og:description" content="Three itinerary proposals: Japan and Australia in June, a week in Paris in October, and Christmas in Lech.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#eef0f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%231f262d' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>document.documentElement.className += " js";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Jost:wght@300..500&amp;display=swap">
+<style>
+:root {
+  --paper: #eef0f1;
+  --card: #f7f8f9;
+  --ink: #1f262d;
+  --accent: #55626e;
+  --rule: #c7ced4;
+  --veil: rgba(12, 18, 26, .4);
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --sans: Jost, "Futura", "Avenir Next", "Segoe UI", sans-serif;
+  --bar: 64px;
+  --col: 680px;
+  --wide: 1120px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 24px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 350 17px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
+@media (min-width: 900px) { body { font-size: 18px; } }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-line: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .24em; }
+a:hover { text-decoration-color: var(--ink); }
+strong { font-weight: 500; }
+p { margin: 0 0 1.1em; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 300; line-height: 1.1; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
+
+/* small tracked capitals used for every label */
+.brand, .bar-nav, .menu-btn, .pdf, .cover-foot, .pw, .lbl, .eyebrow, .kv-label, .day-when, .stop-dates, .stop-nights,
+.route-panel dt, .g-card dt, .menu-k, .more, .ov-pdf a, .text-btn, details.alt > summary, .next-trip .k, .foot {
+  font-family: var(--sans); font-weight: 400; font-size: 11px; line-height: 1.6; letter-spacing: .3em; text-transform: uppercase;
+}
+
+/* top bar */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--bar);
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 0 20px;
+  color: #fff; border-bottom: 1px solid transparent;
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease;
+}
+.bar.solid, .menu-open .bar { background: var(--paper); color: var(--ink); border-bottom-color: var(--rule); }
+.bar a { text-decoration: none; }
+.bar-nav { display: none; }
+.brand { justify-self: start; letter-spacing: .38em; white-space: nowrap; }
+.bar-right { display: flex; align-items: center; gap: 22px; }
+.menu-btn { background: none; border: 0; padding: 10px 0; cursor: pointer; }
+.m-d, .p-d { display: none; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; }
+.progress span { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+body[data-view="overview"] .progress { display: none; }
+@media (min-width: 1100px) {
+  .bar { grid-template-columns: 1fr auto 1fr; padding: 0 44px; }
+  .bar-nav { display: flex; gap: 28px; }
+  .bar-nav a[aria-current="page"] { box-shadow: 0 1px 0 currentColor; padding-bottom: 4px; }
+  .brand { justify-self: center; }
+  .bar-right { justify-self: end; }
+  .m-d, .p-d { display: inline; }
+  .m-m, .p-m { display: none; }
+  body[data-view="overview"] .menu-btn { display: none; }
+}
+
+/* menu panel: proposals (phones) and the contents of the open proposal */
+.menu {
+  position: fixed; top: var(--bar); left: 0; right: 0; z-index: 39;
+  max-height: calc(100vh - var(--bar)); overflow: auto;
+  background: var(--paper); border-bottom: 1px solid var(--rule); padding: 26px 20px 34px;
+}
+.menu[hidden], .menu-toc[hidden] { display: none; }
+.menu a { text-decoration: none; }
+.menu-trips { list-style: none; margin: 0 0 24px; padding: 0 0 22px; border-bottom: 1px solid var(--rule); }
+.menu-trips a { display: block; padding: 4px 0; font: 300 28px/1.3 var(--serif); }
+.menu-trips a[aria-current="page"] { font-style: italic; }
+.menu-k { margin: 0 0 12px; color: var(--accent); }
+.menu-toc ol { list-style: none; margin: 0; padding: 0; }
+.menu-toc a { display: block; padding: 6px 0; font: 300 21px/1.35 var(--serif); }
+.menu-toc a:hover { font-style: italic; }
+@media (min-width: 900px) {
+  .menu { padding: 40px 44px 48px; }
+  .menu-trips, .menu-toc { max-width: var(--wide); margin-left: auto; margin-right: auto; }
+  .menu-toc ol { columns: 2; column-gap: 72px; }
+  .menu-toc li { break-inside: avoid; }
+}
+@media (min-width: 1100px) { .menu-trips { display: none; } }
+
+/* views */
+.js .view:not(.is-active) { display: none; }
+
+/* photographs */
+.cover > img, .panel > img, .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* proposal cover */
+.cover {
+  position: relative; height: 100vh; height: 100svh; min-height: 560px; max-height: 1000px;
+  display: grid; place-items: center; overflow: hidden; color: #fff; text-align: center; background: #1c2229;
+}
+.cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(62% 46% at 50% 50%, rgba(12, 18, 26, .38), rgba(12, 18, 26, 0)), linear-gradient(var(--veil), var(--veil));
+}
+.cover-mid { position: relative; z-index: 1; padding: 0 24px; max-width: 1040px; }
+.cover-num { margin: 0 0 18px; font: italic 300 26px/1 var(--serif); }
+.cover-rule { display: block; width: 48px; height: 1px; margin: 0 auto 30px; background: rgba(255, 255, 255, .85); }
+.cover h2 { font-size: clamp(46px, 8vw, 116px); line-height: 1.02; letter-spacing: .003em; }
+.cover .stand { margin: 30px auto 0; max-width: 560px; font-weight: 300; font-size: 16px; line-height: 1.75; letter-spacing: .03em; }
+.cover-foot { position: absolute; left: 0; right: 0; bottom: 34px; z-index: 1; margin: 0; padding: 0 20px; letter-spacing: .32em; }
+@media (prefers-reduced-motion: no-preference) { .cover > img { animation: drift 2.8s cubic-bezier(.2, .6, .2, 1) both; } }
+@keyframes drift { from { transform: scale(1.07); } to { transform: none; } }
+
+/* overview */
+.tri { position: relative; display: grid; background: #1c2229; }
+.tri-title {
+  position: absolute; top: calc(var(--bar) + 6vh); left: 0; right: 0; z-index: 3; margin: 0; padding: 0 24px;
+  text-align: center; color: #fff; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.1; pointer-events: none;
+}
+.panel {
+  position: relative; display: grid; align-items: end; justify-items: center; min-height: 56vh; min-height: 56svh;
+  overflow: hidden; color: #fff; text-decoration: none; text-align: center; padding: 0 22px 42px;
+}
+.panel:first-of-type { min-height: 72vh; min-height: 72svh; }
+.panel::after {
+  content: ""; position: absolute; inset: 0; transition: opacity .6s ease;
+  background: linear-gradient(0deg, rgba(12, 18, 26, .5) 0%, rgba(12, 18, 26, 0) 48%), linear-gradient(var(--veil), var(--veil));
+}
+.panel > img { transition: transform 1.6s cubic-bezier(.2, .6, .2, 1); }
+.panel:hover > img { transform: scale(1.04); }
+.panel:hover::after { opacity: .72; }
+.panel-in { position: relative; z-index: 1; display: grid; justify-items: center; gap: 14px; }
+.pn { font: italic 300 26px/1 var(--serif); }
+.pt { font: 300 clamp(32px, 3.2vw, 46px)/1.08 var(--serif); max-width: 11em; }
+@media (min-width: 900px) {
+  .tri { grid-template-columns: repeat(3, minmax(0, 1fr)); height: 100vh; height: 100svh; min-height: 620px; max-height: 1000px; }
+  .panel, .panel:first-of-type { min-height: 0; padding-bottom: 72px; }
+  .panel + .panel { border-left: 1px solid rgba(255, 255, 255, .16); }
+}
+.ov-body { max-width: var(--wide); margin: 0 auto; padding: 100px 20px 120px; text-align: center; }
+.ov-intro { max-width: 780px; margin: 0 auto 30px; font: italic 300 clamp(22px, 2.5vw, 29px)/1.5 var(--serif); }
+.ov-pdf { margin: 0; }
+.ov-pdf a, .more { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+.lbl { display: flex; align-items: center; gap: 22px; max-width: var(--wide); margin: 72px auto 44px; color: var(--accent); letter-spacing: .34em; }
+.lbl::before, .lbl::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.ov-body .lbl { margin: 96px auto 56px; }
+.glance { display: grid; gap: 64px; }
+.g-card { padding: 0 6px; }
+.gn { margin: 0 0 12px; font: italic 300 26px/1 var(--serif); color: var(--accent); }
+.g-card h3 { font-size: 34px; line-height: 1.15; margin: 0 0 28px; }
+.g-card h3 a { text-decoration: none; }
+.g-card dl { margin: 0 0 32px; }
+.g-card dt { color: var(--accent); margin: 0 0 4px; }
+.g-card dd { margin: 0 0 18px; font-size: 16px; line-height: 1.7; }
+@media (min-width: 900px) {
+  .glance { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .g-card { padding: 0 38px; }
+  .g-card + .g-card { border-left: 1px solid var(--rule); }
+}
+
+/* proposal body */
+.body { padding: 0 20px 20px; }
+.block { max-width: var(--wide); margin: 0 auto; padding-top: 104px; }
+.block > h3 { font-size: clamp(38px, 4.8vw, 62px); line-height: 1.08; text-align: center; }
+.block > h3::after { content: ""; display: block; width: 44px; height: 1px; background: var(--ink); margin: 30px auto 44px; }
+.lead { max-width: 740px; margin: 0 auto 48px; text-align: center; font: italic 300 clamp(21px, 2.3vw, 27px)/1.5 var(--serif); }
+.col, .bullets { max-width: var(--col); margin-left: auto; margin-right: auto; }
+.block h4.lbl { margin: 64px auto 40px; }
+.block > h3 + h4.lbl { margin-top: 8px; }
+.bullets { list-style: none; padding: 0; margin-bottom: 1.6em; }
+.bullets li { position: relative; padding-left: 28px; margin: 0 0 .75em; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: .92em; width: 13px; height: 1px; background: var(--accent); }
+.brief { list-style: none; padding: 0; margin: 0 auto 52px; max-width: 780px; text-align: center; }
+.brief li { font: italic 300 clamp(21px, 2.3vw, 27px)/1.45 var(--serif); }
+.brief li + li::before { content: ""; display: block; width: 26px; height: 1px; background: var(--rule); margin: 20px auto; }
+.kv { margin: 0 0 14px; }
+.kv-label { display: block; color: var(--accent); margin-bottom: 4px; }
+.eyebrow { margin: 0 0 6px; color: var(--accent); }
+.text-btn { background: none; border: 0; border-bottom: 1px solid var(--ink); padding: 0 0 6px; cursor: pointer; }
+
+/* the route */
+.route { max-width: var(--wide); margin: 0 auto 24px; }
+.track { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+.stop { width: 100%; background: none; border: 0; padding: 0; cursor: pointer; text-align: center; display: grid; justify-items: center; gap: 4px; }
+.stop-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); margin-bottom: 10px; transition: background-color .3s; }
+.stop[aria-expanded="true"] .stop-dot { background: var(--ink); }
+.stop-name { font: 300 23px/1.2 var(--serif); }
+.stop[aria-expanded="true"] .stop-name { font-style: italic; }
+.stop:hover .stop-name { font-style: italic; }
+.stop-dates, .stop-nights { color: var(--accent); letter-spacing: .22em; }
+@media (min-width: 900px) {
+  .track { position: relative; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
+  .track::before { content: ""; position: absolute; left: 8.33%; right: 8.33%; top: 4px; height: 1px; background: var(--rule); }
+  .stop-dot { position: relative; z-index: 1; }
+}
+.route-panel { max-width: 760px; margin: 0 auto; text-align: center; padding: 34px 20px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.route-panel-title { font: 300 32px/1.2 var(--serif); margin: 0 0 20px; }
+.route-panel dl { margin: 0; display: grid; gap: 16px; }
+.route-panel dt { color: var(--accent); }
+.route-panel dd { margin: 2px 0 0; }
+.js .route-panel:not(.is-active) { display: none; }
+.route-panel + .route-panel { margin-top: 12px; }
+.js .route-panel + .route-panel { margin-top: 0; }
+
+/* stays and options shown as centred columns */
+.stays { display: grid; max-width: var(--wide); margin: 0 auto 24px; }
+.stay { text-align: center; padding: 34px 8px; }
+.stay + .stay { border-top: 1px solid var(--rule); }
+.stay .name { font: 400 30px/1.15 var(--serif); margin: 8px 0 18px; }
+.stay .name a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.stay .name a:hover { border-bottom-color: var(--ink); }
+.stay .why { max-width: 460px; margin: 0 auto 22px; font-size: 16px; line-height: 1.85; }
+.stay .kv { max-width: 460px; margin: 0 auto 14px; font-size: 15.5px; }
+.stay.is-pick { background: var(--card); }
+details.alt > summary { display: inline-block; cursor: pointer; list-style: none; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+details.alt > summary::-webkit-details-marker { display: none; }
+details.alt[open] > summary { border-bottom-color: var(--rule); }
+details.alt > p { margin: 20px auto 0; max-width: 460px; font-size: 15.5px; line-height: 1.8; }
+@media (min-width: 900px) {
+  .stays { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .stay { padding: 8px 40px; }
+  .stay + .stay { border-top: 0; border-left: 1px solid var(--rule); }
+  .stay.is-pick { padding-top: 34px; padding-bottom: 34px; }
+}
+
+/* rows: days, booking calendars, legs, considerations */
+.days, .steps, .legs, .defs { list-style: none; max-width: var(--wide); margin: 0 auto 24px; padding: 0; border-top: 1px solid var(--rule); }
+.day, .steps li, .leg, .defs > div { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.day p, .steps p, .leg p { margin: 0; }
+.day-when { color: var(--accent); margin-bottom: 6px !important; }
+.day-where { font: italic 300 26px/1.25 var(--serif); margin-bottom: 8px !important; }
+.step-when { font: italic 300 23px/1.3 var(--serif); margin-bottom: 6px !important; }
+.leg .name { font: 300 26px/1.25 var(--serif); margin-bottom: 12px !important; }
+.leg .kv { margin-bottom: 10px !important; }
+.defs dt { font: 300 24px/1.3 var(--serif); margin: 0 0 6px; }
+.defs dt strong { font-weight: 400; }
+.defs dd { margin: 0; }
+@media (min-width: 900px) {
+  .day { display: grid; grid-template-columns: 150px 240px minmax(0, 1fr); gap: 32px; align-items: baseline; }
+  .day-when, .day-where { margin-bottom: 0 !important; }
+  .steps li, .defs > div { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: baseline; }
+  .step-when, .defs dt { margin-bottom: 0 !important; }
+  .leg { display: grid; grid-template-columns: 280px minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: baseline; }
+  .leg .name { margin-bottom: 0 !important; }
+}
+
+/* comparisons */
+.options { display: grid; max-width: var(--wide); margin: 0 auto 24px; border-top: 1px solid var(--rule); }
+.option { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.option .name { font: 300 28px/1.2 var(--serif); margin: 0 0 8px; }
+.option .name strong { font-weight: 400; }
+.option.is-pick { background: var(--card); padding-left: 24px; padding-right: 24px; }
+@media (min-width: 900px) {
+  .options { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+  .options.three { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 44px; }
+}
+
+/* flags and challenges */
+.flags-tools, .q-tools { display: none; }
+.js .flags-tools, .js .q-tools { display: flex; }
+.flags-tools { max-width: var(--wide); margin: 0 auto 14px; justify-content: flex-end; }
+.flags { max-width: var(--wide); margin: 0 auto 24px; border-top: 1px solid var(--rule); }
+details.flag { border-bottom: 1px solid var(--rule); }
+details.flag > summary { position: relative; cursor: pointer; list-style: none; padding: 22px 52px 22px 0; font: 300 25px/1.3 var(--serif); }
+details.flag > summary::-webkit-details-marker { display: none; }
+details.flag > summary::before, details.flag > summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 16px; height: 1px; background: var(--ink); transition: transform .35s ease; }
+details.flag > summary::before { transform: rotate(90deg); }
+details.flag[open] > summary::before { transform: rotate(0deg); }
+details.flag > summary:hover { font-style: italic; }
+.flag-body { max-width: var(--col); padding: 0 0 28px; }
+.flag-body > p { margin: 0 0 14px; }
+.flag-body > .flag-fix { background: var(--card); padding: 18px 22px; margin: 0; }
+
+/* numbered lists */
+.questions, .restaurants { list-style: none; max-width: var(--col); margin: 0 auto 24px; padding: 0; border-top: 1px solid var(--rule); }
+.questions li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.q-num { font: italic 300 24px/1.4 var(--serif); color: var(--accent); }
+.q-text { margin: 0; }
+.q-tools { justify-content: center; margin: 10px 0 0; }
+.restaurants li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.r-num { font: italic 300 40px/1 var(--serif); color: var(--accent); }
+.restaurants p { margin: 0; }
+
+/* photographs between sections */
+.frame { position: relative; max-width: var(--wide); margin: 110px auto 0; aspect-ratio: 16 / 9; overflow: hidden; background: #cfd5da; }
+@media (max-width: 899px) { .frame { margin-left: -20px; margin-right: -20px; aspect-ratio: 4 / 3; } }
+
+/* between proposals */
+.next-trip { max-width: var(--wide); margin: 120px auto 0; padding: 56px 0 24px; border-top: 1px solid var(--rule); display: grid; gap: 30px; text-align: center; }
+.next-trip a { text-decoration: none; display: grid; gap: 10px; justify-items: center; }
+.next-trip .t { font: 300 30px/1.2 var(--serif); }
+.next-trip a:hover .t { font-style: italic; }
+.next-trip .k { color: var(--accent); }
+.next-trip .up .k { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+@media (min-width: 900px) {
+  .next-trip { grid-template-columns: 1fr auto 1fr; align-items: end; }
+  .next-trip .prev { justify-items: start; text-align: left; }
+  .next-trip .next { justify-items: end; text-align: right; }
+}
+
+.foot { display: grid; justify-items: center; gap: 16px; padding: 48px 20px 60px; border-top: 1px solid var(--rule); text-align: center; }
+.foot p { margin: 0; }
+.foot a { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+
+/* gentle reveal as sections come into view */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .6, .2, 1); }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } }
+
+@media print {
+  .bar, .menu, .next-trip, .flags-tools, .q-tools { display: none !important; }
+  .js .view, .js .route-panel { display: block !important; }
+  .js .rv { opacity: 1; transform: none; }
+  .cover, .tri { height: auto; min-height: 0; }
+}
+
+</style>
+</head>
+<body data-view="overview">
+<header class="bar">
+  <nav class="bar-nav" aria-label="Proposals"><a href="#overview" data-tab="overview">Overview</a><a href="#trip-1" data-tab="trip-1">Asia-Pacific</a><a href="#trip-2" data-tab="trip-2">Paris</a><a href="#trip-3" data-tab="trip-3">Alps</a></nav>
+  <a class="brand" href="#overview">Itinerary proposals</a>
+  <div class="bar-right">
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="m-d">Contents</span><span class="m-m">Menu</span></button>
+    <a class="pdf" href="itinerary-proposals.pdf" download><span class="p-d">Download the PDF</span><span class="p-m">PDF</span></a>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<div class="menu" id="menu" hidden>
+  <ul class="menu-trips"><li><a href="#overview" data-tab="overview">Overview</a></li><li><a href="#trip-1" data-tab="trip-1">The Asia-Pacific Journey</a></li><li><a href="#trip-2" data-tab="trip-2">A Week in Paris</a></li><li><a href="#trip-3" data-tab="trip-3">The Alpine Winter Expedition</a></li></ul>
+  <nav class="menu-toc" data-toc="trip-1" aria-label="In this proposal" hidden><p class="menu-k">In this proposal</p><ol><li><a href="#t1-what-we-heard">What we heard</a></li><li><a href="#t1-how-the-trip-works">How the trip works</a></li><li><a href="#t1-the-route">The route</a></li><li><a href="#t1-where-you-ll-stay">Where you&#39;ll stay</a></li><li><a href="#t1-day-by-day">Day by day</a></li><li><a href="#t1-how-we-d-run-it">How we&#39;d run it</a></li><li><a href="#t1-what-we-d-flag-now">What we&#39;d flag now</a></li><li><a href="#t1-questions-before-we-book">Questions before we book</a></li></ol></nav><nav class="menu-toc" data-toc="trip-2" aria-label="In this proposal" hidden><p class="menu-k">In this proposal</p><ol><li><a href="#t2-what-we-heard">What we heard</a></li><li><a href="#t2-the-idea">The idea</a></li><li><a href="#t2-when-to-go">When to go</a></li><li><a href="#t2-where-you-ll-stay">Where you&#39;ll stay</a></li><li><a href="#t2-the-week">The week</a></li><li><a href="#t2-five-restaurants-you-probably-haven-t-been-to">Five restaurants you probably haven&#39;t been to</a></li><li><a href="#t2-a-few-things-you-wouldn-t-find-on-your-own">A few things you wouldn&#39;t find on your own</a></li><li><a href="#t2-good-to-know-for-the-fall">Good to know for the fall</a></li><li><a href="#t2-logistics">Logistics</a></li><li><a href="#t2-questions-before-we-finalise">Questions before we finalise</a></li></ol></nav><nav class="menu-toc" data-toc="trip-3" aria-label="In this proposal" hidden><p class="menu-k">In this proposal</p><ol><li><a href="#t3-what-we-heard">What we heard</a></li><li><a href="#t3-our-recommendation">Our recommendation</a></li><li><a href="#t3-getting-there">Getting there</a></li><li><a href="#t3-where-you-ll-stay">Where you&#39;ll stay</a></li><li><a href="#t3-the-week">The week</a></li><li><a href="#t3-beyond-skiing">Beyond skiing</a></li><li><a href="#t3-operational-notes">Operational notes</a></li><li><a href="#t3-challenges-and-how-we-d-handle-them">Challenges and how we&#39;d handle them</a></li><li><a href="#t3-questions-before-we-book">Questions before we book</a></li></ol></nav>
+</div>
+<main>
+
+<section class="view overview" id="overview" data-view data-title="Itinerary proposals for Aurora" aria-labelledby="ov-title">
+  <div class="tri">
+    <h1 id="ov-title" class="tri-title">Itinerary proposals for Aurora</h1>
+    <a class="panel" href="#trip-1"><img src="photos/kyoto-pagoda-dusk-1200.jpg" srcset="photos/kyoto-pagoda-dusk-1200.jpg 1200w, photos/kyoto-pagoda-dusk-2400.jpg 2400w" sizes="(min-width: 900px) 34vw, 100vw" alt="" style="object-position:60% center" loading="eager" decoding="async"><span class="panel-in"><span class="pn" aria-hidden="true">1</span><span class="pt">The Asia-Pacific Journey</span><span class="pw">10–30 June 2027, 18 nights</span></span></a><a class="panel" href="#trip-2"><img src="photos/paris-pont-des-arts-1200.jpg" srcset="photos/paris-pont-des-arts-1200.jpg 1200w, photos/paris-pont-des-arts-2400.jpg 2400w" sizes="(min-width: 900px) 34vw, 100vw" alt="" style="object-position:42% center" loading="eager" decoding="async"><span class="panel-in"><span class="pn" aria-hidden="true">2</span><span class="pt">A Week in Paris</span><span class="pw">10–17 October 2027, 7 nights</span></span></a><a class="panel" href="#trip-3"><img src="photos/alps-chalets-night-1200.jpg" srcset="photos/alps-chalets-night-1200.jpg 1200w, photos/alps-chalets-night-2400.jpg 2400w" sizes="(min-width: 900px) 34vw, 100vw" alt="" style="object-position:center 70%" loading="eager" decoding="async"><span class="panel-in"><span class="pn" aria-hidden="true">3</span><span class="pt">The Alpine Winter Expedition</span><span class="pw">17–26 December 2027, 9 nights</span></span></a>
+  </div>
+  <div class="ov-body">
+    <p class="ov-intro">Here are my proposals for the three briefs. I&#39;ve written each one the way I&#39;d send it to the member, with our operational notes, the things we&#39;d flag and the questions we&#39;d go back with at the end of each.</p>
+    <p class="ov-pdf"><a href="itinerary-proposals.pdf" download>Download the PDF</a></p>
+    <h2 class="lbl">At a glance</h2>
+    <div class="glance">
+<article class="g-card rv">
+  <p class="gn" aria-hidden="true">1</p>
+  <h3><a href="#trip-1">The Asia-Pacific Journey</a></h3>
+  <dl>
+    <div><dt>Member</dt><dd>New York family of four, children 12 and 14</dd></div>
+    <div><dt>When</dt><dd>10–30 June 2027, 18 nights</dd></div>
+    <div><dt>Route and stays</dt><dd>Tokyo (Janu) → Kyoto (Four Seasons) → Hakone (Gora Kadan) → Daintree (Silky Oaks Lodge) → Sydney (Capella)</dd></div>
+    <div><dt>Signature moments</dt><dd>A maiko dinner in Kyoto, the outer reef with a marine biologist, humpbacks beyond Sydney Heads</dd></div>
+  </dl>
+  <a class="more" href="#trip-1">Read the proposal</a>
+</article>
+<article class="g-card rv">
+  <p class="gn" aria-hidden="true">2</p>
+  <h3><a href="#trip-2">A Week in Paris</a></h3>
+  <dl>
+    <div><dt>Member</dt><dd>New York couple, mid-to-late 30s</dd></div>
+    <div><dt>When</dt><dd>10–17 October 2027, 7 nights</dd></div>
+    <div><dt>Route and stays</dt><dd>Their own apartment at La Réserve, Trocadéro</dd></div>
+    <div><dt>Signature moments</dt><dd>Couture embroidery at École Lesage, the Crillon&#39;s twin after hours, a long lunch at Le Doyenné</dd></div>
+  </dl>
+  <a class="more" href="#trip-2">Read the proposal</a>
+</article>
+<article class="g-card rv">
+  <p class="gn" aria-hidden="true">3</p>
+  <h3><a href="#trip-3">The Alpine Winter Expedition</a></h3>
+  <dl>
+    <div><dt>Member</dt><dd>London family of five, children 10, 13 and 16</dd></div>
+    <div><dt>When</dt><dd>17–26 December 2027, 9 nights</dd></div>
+    <div><dt>Route and stays</dt><dd>Zurich (The Dolder Grand) → Lech (Almhof Schneider, or a private chalet)</dd></div>
+    <div><dt>Signature moments</dt><dd>Austria&#39;s only heli-skiing (snow permitting), James Turrell&#39;s Skyspace at sunset, Christmas night in a private mountain hut</dd></div>
+  </dl>
+  <a class="more" href="#trip-3">Read the proposal</a>
+</article></div>
+  </div>
+</section>
+
+<section class="view trip" id="trip-1" data-view data-title="The Asia-Pacific Journey – Itinerary proposals for Aurora" aria-labelledby="t1-title">
+  <header class="cover"><img src="photos/kyoto-pagoda-dusk-1200.jpg" srcset="photos/kyoto-pagoda-dusk-1200.jpg 1200w, photos/kyoto-pagoda-dusk-2400.jpg 2400w" sizes="100vw" alt="" style="object-position:center 38%" loading="eager" decoding="async">
+    <div class="cover-mid"><p class="cover-num" aria-hidden="true">1</p><span class="cover-rule" aria-hidden="true"></span>
+      <h2 id="t1-title">The Asia-Pacific Journey</h2><p class="stand">Prepared for a New York family of four, with children aged 12 and 14, travelling in June 2027.</p></div>
+    <p class="cover-foot">10–30 June 2027, 18 nights</p>
+  </header>
+  <div class="body">
+    <section class="block rv" id="t1-what-we-heard"><h3>What we heard</h3><ul class="brief"><li>First time in Asia and Australia: two to three weeks in June.</li><li>&quot;Some city energy, some nature, some rest.&quot; Exciting, but &quot;nothing too intense.&quot;</li><li>Great food, good sleep, and never feeling rushed.</li><li>Direct routes wherever possible, and design-forward hotels with excellent gyms.</li></ul><p class="col">Reading that, we think the logistics need to be invisible, the kids need some real highlights beyond temples, and everyone should come home rested.</p></section><section class="block rv" id="t1-how-the-trip-works"><h3>How the trip works</h3><p class="col">Japan and eastern Australia are only an hour apart, so the big time change happens once, on the way out, and there&#39;s no more jet lag until you fly home. Japan comes first while everyone&#39;s fresh, starting in Tokyo, then Kyoto, and finishing with two nights at a hot-spring inn in Hakone.</p><p class="col">Then you fly south into the Australian winter, which in the tropical north means warm, dry days and good visibility on the reef. The trade winds can make the boat ride choppy, so we keep a second reef day in hand.</p></section><figure class="frame rv"><img src="photos/kyoto-lantern-street-1200.jpg" srcset="photos/kyoto-lantern-street-1200.jpg 1200w, photos/kyoto-lantern-street-2400.jpg 2400w" sizes="(min-width: 1160px) 1120px, 100vw" alt="" style="object-position:center 60%" loading="lazy" decoding="async"></figure><section class="block rv" id="t1-the-route"><h3>The route</h3><p class="lead">Three weeks, 10–30 June 2027, with five stays and 18 hotel nights. Every long flight is nonstop except the one home, because Qantas&#39;s Sydney–New York nonstop doesn&#39;t start until mid-2028.</p><div class="route" data-route><ol class="track"><li><button type="button" class="stop" aria-expanded="true" aria-controls="t1-r11-0"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Tokyo</span><span class="stop-dates">11–15 Jun</span><span class="stop-nights">4 nights</span></button></li><li><button type="button" class="stop" aria-expanded="false" aria-controls="t1-r11-1"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Kyoto</span><span class="stop-dates">15–19 Jun</span><span class="stop-nights">4 nights</span></button></li><li><button type="button" class="stop" aria-expanded="false" aria-controls="t1-r11-2"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Hakone</span><span class="stop-dates">19–21 Jun</span><span class="stop-nights">2 nights</span></button></li><li><button type="button" class="stop" aria-expanded="false" aria-controls="t1-r11-3"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Daintree and the reef</span><span class="stop-dates">22–26 Jun</span><span class="stop-nights">4 nights</span></button></li><li><button type="button" class="stop" aria-expanded="false" aria-controls="t1-r11-4"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Sydney</span><span class="stop-dates">26–30 Jun</span><span class="stop-nights">4 nights</span></button></li><li><button type="button" class="stop" aria-expanded="false" aria-controls="t1-r11-5"><span class="stop-dot" aria-hidden="true"></span><span class="stop-name">Home</span><span class="stop-dates">30 Jun</span></button></li></ol><div class="route-panel is-active" id="t1-r11-0"><p class="route-panel-title">Tokyo</p><dl><div><dt>Stay</dt><dd>Janu Tokyo</dd></div><div><dt>Getting there</dt><dd>JAL nonstop, New York JFK to Haneda, about 14 h</dd></div></dl></div><div class="route-panel" id="t1-r11-1"><p class="route-panel-title">Kyoto</p><dl><div><dt>Stay</dt><dd>Four Seasons Hotel Kyoto</dd></div><div><dt>Getting there</dt><dd>Nozomi bullet train, 2 h 15</dd></div></dl></div><div class="route-panel" id="t1-r11-2"><p class="route-panel-title">Hakone</p><dl><div><dt>Stay</dt><dd>Gora Kadan</dd></div><div><dt>Getting there</dt><dd>Hikari to Odawara, then 30 min by car</dd></div></dl></div><div class="route-panel" id="t1-r11-3"><p class="route-panel-title">Daintree and the reef</p><dl><div><dt>Stay</dt><dd>Silky Oaks Lodge</dd></div><div><dt>Getting there</dt><dd>JAL overnight Haneda–Sydney, Qantas to Cairns (3 h), helicopter to the lodge</dd></div></dl></div><div class="route-panel" id="t1-r11-4"><p class="route-panel-title">Sydney</p><dl><div><dt>Stay</dt><dd>Capella Sydney</dd></div><div><dt>Getting there</dt><dd>Qantas Cairns–Sydney, 3 h</dd></div></dl></div><div class="route-panel" id="t1-r11-5"><p class="route-panel-title">Home</p><dl><div><dt>Getting there</dt><dd>Qantas via Auckland on the same aircraft, landing in New York the same calendar day</dd></div></dl></div></div><p class="col">We do the reef before Sydney so you can fly home from Sydney without another connection. It also gets you to the reef before Queensland&#39;s winter school holidays start, and puts you in Sydney for the late-June peak of the humpback migration.</p></section><section class="block rv" id="t1-where-you-ll-stay"><h3>Where you&#39;ll stay</h3><p class="lead">All five have proper gyms and rooms that work for a family of four.</p><h4 class="lbl">Japan</h4><div class="stays"><article class="stay"><p class="eyebrow">Tokyo, 4 nights</p><p class="name"><a href="https://janu.com/janu-tokyo" target="_blank" rel="noopener">Janu Tokyo</a></p><p class="why">Aman&#39;s younger, livelier sister brand. A 4,000 m² wellness complex with one of Tokyo&#39;s largest gyms, boxing and golf studios, and a 25 m pool. Plenty of connecting rooms, and teamLab Borderless is a short walk away in the same development.</p><details class="alt"><summary>If you'd prefer</summary><p><a href="https://aman.com/hotels/aman-tokyo/wellness" target="_blank" rel="noopener">Aman Tokyo</a> for calm and a 30 m skyline pool, or the <a href="https://newsroom.hyatt.com/120925-Park-Hyatt-Tokyo-Reopens-Following-19-Month-Renovation" target="_blank" rel="noopener">Park Hyatt Tokyo</a>, reopened in December 2025 after a 19-month restoration.</p></details></article><article class="stay"><p class="eyebrow">Kyoto, 4 nights</p><p class="name"><a href="https://press.fourseasons.com/kyoto/hotel-facts" target="_blank" rel="noopener">Four Seasons Hotel Kyoto</a></p><p class="why">Kyoto&#39;s strongest family-and-fitness hotel, with a 24-hour, 306 m² gym, a 20 m indoor pool, and 48 interconnecting rooms around an 800-year-old pond garden. Quiet Higashiyama, close to the temples.</p><details class="alt"><summary>If you'd prefer</summary><p><a href="https://media.sixsenses.com/B60H3R33/as/xsr3ff77bscv3bg36887vgb/Six_Senses_Kyoto_Factsheet" target="_blank" rel="noopener">Six Senses Kyoto</a> for a wellness-led stay with a recovery lounge, or <a href="https://capellahotels.com/en/kyoto" target="_blank" rel="noopener">Capella Kyoto</a> (opened March 2026, designed by Kengo Kuma) for private-onsen suites.</p></details></article><article class="stay"><p class="eyebrow">Hakone, 2 nights</p><p class="name"><a href="https://www.gorakadan.com/hakone/faq/?lang=en" target="_blank" rel="noopener">Gora Kadan</a></p><p class="why">A ryokan in a former imperial summer villa, with open-air stone baths in its best suites. Unusually for a ryokan, it has an indoor pool and a 24-hour gym. No minimum age.</p><details class="alt"><summary>If you'd prefer</summary><p><a href="https://www.gorakadan.com/fuji/faq/?lang=en" target="_blank" rel="noopener">Gora Kadan Fuji</a> (opened July 2025) for Fuji views, an infinity pool and villas, or <a href="https://www.mitsuifudosan.co.jp/english/corporate/news/2026/0713_01/" target="_blank" rel="noopener">Hotel The Mitsui Hakone</a>, opening December 2026 with a private onsen in every room.</p></details></article></div><h4 class="lbl">Australia</h4><div class="stays"><article class="stay"><p class="eyebrow">Daintree and the reef, 4 nights</p><p class="name"><a href="https://silkyoakslodge.com.au/stay/" target="_blank" rel="noopener">Silky Oaks Lodge</a></p><p class="why">Treehouses in the Daintree, the world&#39;s oldest tropical rainforest, on the banks of the Mossman River. The Daintree Pavilion is a 323 m² home for four, with two bedroom wings and a private infinity pool. A small gym, a lagoon pool, a spa and its own helipad. Children 10 and over.</p><details class="alt"><summary>If you'd prefer</summary><p><a href="https://www.lizardisland.com.au/great-barrier-reef-activities/" target="_blank" rel="noopener">Lizard Island</a>, with the reef straight off the beach and a proper gym (children 10+). The trade-off is a light-aircraft transfer with a 25 kg per person limit, hand luggage included, in soft bags.</p></details></article><article class="stay"><p class="eyebrow">Sydney, 4 nights</p><p class="name"><a href="https://www.forbestravelguide.com/hotels/sydney-australia/capella-sydney" target="_blank" rel="noopener">Capella Sydney</a></p><p class="why">The city&#39;s most design-forward hotel, in the sandstone building that once housed the Department of Education. A heated 20 m pool fills the old top-floor art gallery, beside a gym and the Auriga Spa. Walk to Circular Quay, the Opera House and the Botanic Garden.</p><details class="alt"><summary>If you'd prefer</summary><p><a href="https://www.forbestravelguide.com/hotels/sydney-australia/park-hyatt-sydney" target="_blank" rel="noopener">Park Hyatt Sydney</a> for the Opera House view from bed, a rooftop pool and a 24-hour gym facing the Harbour Bridge. It has no connecting rooms, but can close off a corridor to make a private two-bedroom set-up.</p></details></article></div></section><section class="block rv" id="t1-day-by-day"><h3>Day by day</h3><p class="lead">Each day has one main outing in the morning, the afternoon is for the pool, the gym or a nap, and there&#39;s one plan for the evening. Starting early avoids both the crowds and the June heat.</p><h4 class="lbl">Japan, 10–21 June</h4><ol class="days"><li class="day"><p class="day-when">Thu 10 Jun</p><p class="day-where">New York → Tokyo</p><p class="day-what">Nonstop to Haneda, about 14 hours. Sleep is timed to Tokyo&#39;s night.</p></li><li class="day"><p class="day-when">Fri 11 Jun</p><p class="day-where">Tokyo</p><p class="day-what">Land in the afternoon and drive about 30 minutes to the hotel. A swim, an early dinner, an early night.</p></li><li class="day"><p class="day-when">Sat 12 Jun</p><p class="day-where">Tokyo</p><p class="day-what">Breakfast through Tsukiji Outer Market with a food guide, then the river boat to Asakusa&#39;s Sensō-ji temple. Evening: a Japanese baseball game if the Giants or Swallows are home.</p></li><li class="day"><p class="day-when">Sun 13 Jun</p><p class="day-where">Tokyo</p><p class="day-what">Meiji Jingū&#39;s forest (weekends often bring a wedding procession), Harajuku, and an architecture walk down Omotesandō past buildings by Tadao Ando, SANAA and Herzog &amp; de Meuron. Sunset from Shibuya Sky, then yakiniku.</p></li><li class="day"><p class="day-when">Mon 14 Jun</p><p class="day-where">Tokyo</p><p class="day-what">The kids&#39; pick: the Ghibli Museum, or a sumo stable&#39;s morning practice. Afternoon in Akihabara with a gaming guide, or the knife shops of Kappabashi. Evening: teamLab Borderless, a short walk from the hotel.</p></li><li class="day"><p class="day-when">Tue 15 Jun</p><p class="day-where">Tokyo → Kyoto</p><p class="day-what">Gym, then the Nozomi to Kyoto (2 h 15) in the Green Car, with the big bags sent ahead. Evening: dinner on a summer terrace over the Kamo River.</p></li><li class="day"><p class="day-when">Wed 16 Jun</p><p class="day-where">Kyoto</p><p class="day-what">Fushimi Inari&#39;s gates at 7 a.m. with a guide, back at the hotel by late morning. Afternoon free, or the Nintendo Museum in Uji if the lottery comes through. Evening: a slow walk through Gion.</p></li><li class="day"><p class="day-when">Thu 17 Jun</p><p class="day-where">Kyoto</p><p class="day-what">Arashiyama&#39;s bamboo grove at 7 a.m., before the tour groups, then the Sagano train up the gorge and the Hozugawa boat back down. Afternoon at the pool. Evening: dinner on platforms over the stream in Kibune, with fireflies if the season holds.</p></li><li class="day"><p class="day-when">Fri 18 Jun</p><p class="day-where">Kyoto</p><p class="day-what">A private tea ceremony, then Nishiki Market with a chef and a knife engraved with each child&#39;s name. Evening: a private dinner with a maiko, an apprentice geisha, with music and parlour games.</p></li><li class="day"><p class="day-when">Sat 19 Jun</p><p class="day-where">Kyoto → Hakone</p><p class="day-what">The Hikari to Odawara (about 2 hours), then 30 minutes by car. The Hakone Open-Air Museum&#39;s sculpture park, then the ryokan for an open-air bath and a kaiseki dinner.</p></li><li class="day"><p class="day-when">Sun 20 Jun</p><p class="day-where">Hakone</p><p class="day-what">The ropeway over Ōwakudani&#39;s steaming vents and a cruise across Lake Ashi to the shrine gate in the water. Evening: the hydrangea night train.</p></li><li class="day"><p class="day-when">Mon 21 Jun</p><p class="day-where">Hakone → Sydney</p><p class="day-what">A slow morning and a last bath, then about 90 minutes by car to Haneda for the overnight flight south.</p></li></ol><h4 class="lbl">Australia, 22–30 June</h4><ol class="days"><li class="day"><p class="day-when">Tue 22 Jun</p><p class="day-where">Sydney → Daintree</p><p class="day-what">Land in Sydney around dawn and connect to Cairns (3 h). A helicopter follows the coast to the lodge&#39;s helipad instead of the 80-minute drive. Lagoon pool, early dinner.</p></li><li class="day"><p class="day-when">Wed 23 Jun</p><p class="day-where">Daintree</p><p class="day-what">The outer reef by fast boat from Port Douglas, with a marine biologist choosing the day&#39;s best sites. Snorkelling in clear dry-season water.</p></li><li class="day"><p class="day-when">Thu 24 Jun</p><p class="day-where">Daintree</p><p class="day-what">Mossman Gorge on a Dreamtime walk led by Kuku Yalanji guides, then a swim in the river. Spa afternoon. Evening: a candlelit dinner in the rainforest at Flames of the Forest.</p></li><li class="day"><p class="day-when">Fri 25 Jun</p><p class="day-where">Daintree</p><p class="day-what">Nothing booked, just the lodge, the river and the spa. A Daintree River cruise to Cape Tribulation, where the rainforest meets the reef, or a second reef day, only if you want one.</p></li><li class="day"><p class="day-when">Sat 26 Jun</p><p class="day-where">Daintree → Sydney</p><p class="day-what">Qantas to Sydney (3 h) and check in at Capella. Evening: oysters and a seafood feast at the new Sydney Fish Market, opened in January 2026.</p></li><li class="day"><p class="day-when">Sun 27 Jun</p><p class="day-where">Sydney</p><p class="day-what">A seaplane from Rose Bay to lunch at Cottage Point Inn on the Hawkesbury River. A slow afternoon by the pool.</p></li><li class="day"><p class="day-when">Mon 28 Jun</p><p class="day-where">Sydney</p><p class="day-what">The Coogee to Bondi clifftop walk, ending with lunch at Icebergs, then a surf lesson for anyone keen. Evening: a performance at the Opera House if the programme suits.</p></li><li class="day"><p class="day-when">Tue 29 Jun</p><p class="day-where">Sydney</p><p class="day-what">The Opera House backstage tour at 7 a.m., breakfast included. Then a private yacht out past the Heads to watch migrating humpbacks, with lunch on board. Farewell dinner.</p></li><li class="day"><p class="day-when">Wed 30 Jun</p><p class="day-where">Sydney → New York</p><p class="day-what">Qantas via Auckland on the same aircraft. You land in New York the same calendar day.</p></li></ol></section><figure class="frame rv"><img src="photos/great-barrier-reef-1200.jpg" srcset="photos/great-barrier-reef-1200.jpg 1200w, photos/great-barrier-reef-2400.jpg 2400w" sizes="(min-width: 1160px) 1120px, 100vw" alt="" style="object-position:center" loading="lazy" decoding="async"></figure><section class="block rv" id="t1-how-we-d-run-it"><h3>How we&#39;d run it</h3><h4 class="lbl">Flights</h4><div class="legs"><article class="leg"><p class="name">New York → Tokyo</p><p class="kv"><span class="kv-label">Our pick</span><a href="https://press.jal.co.jp/en/release/202606/009571.html" target="_blank" rel="noopener">JAL</a> nonstop JFK–Haneda, midday departure, about 14 h</p><p class="kv"><span class="kv-label">Why</span>JAL&#39;s newest A350-1000, with fully private First suites. Haneda is 30 minutes from central Tokyo; Narita is twice that.</p></article><article class="leg"><p class="name">Tokyo → Sydney</p><p class="kv"><span class="kv-label">Our pick</span>JAL overnight from Haneda, about 9 h 30</p><p class="kv"><span class="kv-label">Why</span>Lie-flat beds and an evening departure, so you sleep through the flight and land at dawn. Haneda&#39;s only Australian nonstops go to Sydney.</p></article><article class="leg"><p class="name">Sydney ↔ Cairns</p><p class="kv"><span class="kv-label">Our pick</span>Qantas, 3 h each way</p><p class="kv"><span class="kv-label">Why</span>About eight flights a day, so a delay never strands you.</p></article><article class="leg"><p class="name">Sydney → New York</p><p class="kv"><span class="kv-label">Our pick</span>Qantas QF3 via Auckland, on the same aircraft</p><p class="kv"><span class="kv-label">Why</span>There&#39;s no nonstop until Qantas&#39;s Sydney–New York service starts in mid-2028. Sydney–Dallas on the A380, then American to JFK, is the alternative.</p></article></div><p class="col">We&#39;d book the long-haul flights as one oneworld <a href="https://www.oneworld.com/world-travel" target="_blank" rel="noopener">Circle Pacific</a> fare across JAL, Qantas and American, so if one flight is delayed the rest of the journey is protected. We&#39;d skip Jetstar&#39;s direct Japan–Cairns flights, because the business seats are recliners rather than flat beds.</p><h4 class="lbl">Japan</h4><ul class="bullets"><li>A meet-and-assist service at Haneda, then a private Toyota Alphard with an English-speaking driver. It&#39;s the standard luxury people-mover in Japan and fits all four of you plus luggage.</li><li>A car on standby in Tokyo, point-to-point cars in Kyoto and a pickup at Odawara for Hakone. We&#39;d still do one subway ride in Tokyo with a guide, because the kids will want to.</li><li>Guides for half days only, chosen with teenagers in mind: a food guide in Tokyo and a culture guide in Kyoto who knows how to beat the crowds. All are licensed guide-interpreters.</li><li>Big bags go ahead by Japan&#39;s next-day luggage service (Tokyo to Kyoto, then Kyoto to Gora Kadan), so you only carry day bags on the trains. It also gets around the shinkansen rule that bags over 160 cm in total dimensions need a reserved oversize seat.</li><li>Green Car seats together on the bullet trains. JR Central&#39;s new Supreme Class private cabins (launched in October 2026) take at most three people per train, so they don&#39;t work for four.</li><li>eSIMs set up before you fly, a Suica card in each phone for trains and convenience stores, and some yen for small shops and shrines.</li><li>We&#39;d fill in the Visit Japan Web forms with you before you leave, so immigration and customs are just QR scans.</li></ul><h4 class="lbl">Japan booking calendar</h4><ol class="steps"><li><p class="step-when">December 2026</p><p class="step-what">Flights; connecting rooms at all three hotels; drivers and guides</p></li><li><p class="step-when">March 2027</p><p class="step-what">Nintendo Museum lottery (results 1 April, payment by 7 April)</p></li><li><p class="step-when">Spring 2027</p><p class="step-what">Restaurant tables as each opens its book, usually one to three months out</p></li><li><p class="step-when">10 May 2027, 10:00 Tokyo time</p><p class="step-what">Ghibli Museum tickets for June</p></li><li><p class="step-when">One month before each ride</p><p class="step-what">Shinkansen seats, released at 10:00 Tokyo time</p></li><li><p class="step-when">Late May 2027</p><p class="step-what">Shibuya Sky sunset slot (released two weeks ahead), teamLab, sumo practice visit, baseball tickets</p></li></ol><h4 class="lbl">Australia</h4><ul class="bullets"><li>Bags are tagged through to Cairns, but Australia makes you collect them in Sydney for customs and biosecurity. A meet-and-assist team takes them to the Qantas transfer desk and rides the transfer bus with you to the domestic terminal.</li><li>From Cairns, a helicopter to Silky Oaks&#39; own helipad replaces the 80-minute drive, weather permitting, and a car stays on call for Port Douglas and the Daintree.</li><li>For the reef, a private boat from Port Douglas with a marine biologist, so the day runs at the kids&#39; pace. If they&#39;d enjoy the company, the <a href="https://www.silverseries.com.au/" target="_blank" rel="noopener">Silversonic</a> day boat visits three sites a day, chosen each morning depending on conditions.</li><li>Kuku Yalanji guides at <a href="https://www.mossmangorge.com.au/" target="_blank" rel="noopener">Mossman Gorge</a> and a naturalist for the Daintree. Sydney is easy to explore on your own, so we&#39;d only add a guide where it really helps.</li><li>In Sydney, a car on call, a harbour yacht for the whale day, and the seaplane from Rose Bay (<a href="https://www.seaplanes.com.au/" target="_blank" rel="noopener">Sydney Seaplanes</a> runs its lunch trips from Wednesday to Sunday).</li></ul><h4 class="lbl">Australia booking calendar</h4><ol class="steps"><li><p class="step-when">December 2026</p><p class="step-what">Silky Oaks&#39; Daintree Pavilion (there is only one) and Capella connecting rooms</p></li><li><p class="step-when">By March 2027</p><p class="step-what">Private reef boat, helicopter transfers, whale-watching yacht</p></li><li><p class="step-when">April–May 2027</p><p class="step-what">Seaplane lunch, Opera House backstage tour and performance tickets, Flames of the Forest</p></li><li><p class="step-when">May 2027</p><p class="step-what">Australian ETAs for all four (a few minutes each in the official app)</p></li></ol></section><figure class="frame rv"><img src="photos/sydney-opera-house-1200.jpg" srcset="photos/sydney-opera-house-1200.jpg 1200w, photos/sydney-opera-house-2400.jpg 2400w" sizes="(min-width: 1160px) 1120px, 100vw" alt="" style="object-position:center 55%" loading="lazy" decoding="async"></figure><section class="block rv" id="t1-what-we-d-flag-now"><h3>What we&#39;d flag now</h3><h4 class="lbl">Japan</h4><div class="flags-tools"><button type="button" class="text-btn" data-toggle-all aria-expanded="false">Open all</button></div><div class="flags"><details class="flag"><summary>Japan&#39;s rainy season.</summary><div class="flag-body"><p>It typically starts around 6–7 June in Tokyo and Kyoto. June brings 170–200 mm of rain and highs of 26–28 °C.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>Early starts and an indoor swap ready for every day (teamLab, museums, department-store food halls), and light rain shells in every bag. On the plus side, it&#39;s hydrangea and firefly season and the crowds are thinner than in spring or autumn.</p></div></details><details class="flag"><summary>Teen access to gyms.</summary><div class="flag-body"><p>Some Tokyo hotels bar under-16s from the gym; Bulgari Tokyo is 16+.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>We confirm teen access to the gym and pool in writing at each hotel before booking.</p></div></details><details class="flag"><summary>Strict room occupancy.</summary><div class="flag-body"><p>Many Japanese rooms cap at three guests, and hotels enforce it.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>Two connecting rooms, or a suite that genuinely sleeps four, confirmed in writing, never &quot;on request.&quot;</p></div></details><details class="flag"><summary>Kyoto&#39;s new lodging tax.</summary><div class="flag-body"><p>Since March 2026 it reaches ¥10,000 per person per night at luxury rates.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>Up to about ¥160,000 for four people over four nights, built into your quote so nothing surprises you at checkout.</p></div></details><details class="flag"><summary>River boat cancellations.</summary><div class="flag-body"><p>The Hozugawa boat stops when the river runs high, which June rain can cause.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>We confirm the morning of. Plan B is the Sagano train both ways and a rickshaw through Arashiyama.</p></div></details><details class="flag"><summary>Volcanic gas at Ōwakudani.</summary><div class="flag-body"><p>The ropeway runs, but people with asthma or heart conditions are advised to stay away.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>We ask about health first and route around it if needed.</p></div></details><details class="flag"><summary>Jet lag.</summary><div class="flag-body"><p>New York to Tokyo is a 13-hour shift.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>Arrival day stays empty. Jet lag wakes everyone early at first, so the first mornings go to Tsukiji&#39;s breakfast stalls, afternoons to naps, and dinners are booked early.</p></div></details></div><h4 class="lbl">Australia and the long haul</h4><div class="flags-tools"><button type="button" class="text-btn" data-toggle-all aria-expanded="false">Open all</button></div><div class="flags"><details class="flag"><summary>The one long day.</summary><div class="flag-body"><p>Hakone to the Daintree is about 20 hours door to door, including the customs transfer in Sydney.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>Meet-and-assist at every step, the helicopter for the last leg, and nothing planned until the next morning. If you&#39;d rather skip Sydney airport entirely, a private jet flies Haneda to Cairns direct.</p></div></details><details class="flag"><summary>Entry to Australia.</summary><div class="flag-body"><p>Every traveller, children included, needs an <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601" target="_blank" rel="noopener">Electronic Travel Authority</a> (AUD 20 each, through the official app).</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>We file all four with you a month out. Approval is usually immediate but can take 12 hours.</p></div></details><details class="flag"><summary>Biosecurity.</summary><div class="flag-body"><p>Australia requires you to <a href="https://www.agriculture.gov.au/biosecurity-trade/travelling/to-australia/advice-to-travellers" target="_blank" rel="noopener">declare all food</a>. Meat products are refused, and egg and dairy goods must be declared. The kids&#39; Japanese snack haul counts.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>We brief the kids before landing to declare everything. Declaring is free; not declaring can mean a fine.</p></div></details><details class="flag"><summary>Reef health.</summary><div class="flag-body"><p>Coral cover fell sharply in 2024–25. In <a href="https://www.aims.gov.au/monitoring-great-barrier-reef/gbr-condition-summary-2025-26" target="_blank" rel="noopener">2025–26</a> heat stress eased and cover held roughly steady, below its long-term average.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>We use a boat that picks its sites each morning, with a marine biologist on board, so the kids see healthy reef and learn why it matters.</p></div></details><details class="flag"><summary>Remote locations.</summary><div class="flag-body"><p>The lodge, the reef and the helicopters are a long way from a major hospital.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>Travel insurance with medical evacuation for all four, confirmed before we book.</p></div></details><details class="flag"><summary>Koalas.</summary><div class="flag-body"><p>Holding a koala is banned in New South Wales, and <a href="https://www.worldanimalprotection.org.au/news/koala-cuddles-queensland-new-report-reveals-venues-stopped-havent/" target="_blank" rel="noopener">several parks near Cairns</a> have stopped offering it.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>If a koala moment matters to the kids, tell us early and we arrange a keeper-led encounter.</p></div></details><details class="flag"><summary>Vivid Sydney.</summary><div class="flag-body"><p>The city&#39;s festival of light runs <a href="https://www.nsw.gov.au/visiting-and-exploring-nsw/nsw-events/vivid-sydney-2027" target="_blank" rel="noopener">28 May–19 June 2027</a>, a week before you reach Sydney.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>If school ends by early June, we start a week earlier and put Sydney before the reef to catch its final nights.</p></div></details><details class="flag"><summary>School calendars.</summary><div class="flag-body"><p>NYC public schools run until <a href="https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar" target="_blank" rel="noopener">28 June 2027</a>. Independent schools usually finish earlier.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>The later of the two children&#39;s last days sets departure. Queensland&#39;s school holidays <a href="https://education.qld.gov.au/about-us/calendar/future-dates" target="_blank" rel="noopener">start 26 June</a>, so we keep the reef before them.</p></div></details><details class="flag"><summary>The long way home.</summary><div class="flag-body"><p>No nonstop exists from Australia to New York before mid-2028.</p><p class="kv flag-fix"><span class="kv-label">How we handle it</span>One aircraft via Auckland, and the date line returns you the same day. We&#39;d keep the next day at home free before work and summer plans.</p></div></details></div></section><section class="block rv" id="t1-questions-before-we-book"><h3>Questions before we book</h3><div class="q-wrap"><ol class="questions"><li><span class="q-num" aria-hidden="true">1</span><p class="q-text">When does school finish for each of the kids? A later finish moves the whole plan by a week.</p></li><li><span class="q-num" aria-hidden="true">2</span><p class="q-text">What are they into at the moment (anime, gaming, sport, sea life, art)? It decides between Ghibli and Nintendo, or sumo and baseball.</p></li><li><span class="q-num" aria-hidden="true">3</span><p class="q-text">Would you like one suite or two connecting rooms? Japanese rooms are small, and many only take three people.</p></li><li><span class="q-num" aria-hidden="true">4</span><p class="q-text">Any allergies, and how adventurous are the kids with food? Some top sushi counters have minimum ages, so we&#39;d choose ones that welcome teenagers.</p></li><li><span class="q-num" aria-hidden="true">5</span><p class="q-text">Are both kids strong swimmers and comfortable in open water? It shapes the reef day.</p></li><li><span class="q-num" aria-hidden="true">6</span><p class="q-text">First or business class, and would you rather sit together or each next to one of the kids? Any airline loyalty programmes?</p></li><li><span class="q-num" aria-hidden="true">7</span><p class="q-text">How do you like to train (weights, running, Pilates, yoga)? We&#39;ll book trainers and running routes to match.</p></li><li><span class="q-num" aria-hidden="true">8</span><p class="q-text">Would you consider a private jet from Japan to Australia, or a helicopter day on the reef?</p></li><li><span class="q-num" aria-hidden="true">9</span><p class="q-text">Could you check everyone&#39;s passport expiry dates? US passports for under-16s are only valid for five years.</p></li></ol><div class="q-tools"><button type="button" class="text-btn" data-copy aria-live="polite">Copy the questions</button></div></div></section>
+    <nav class="next-trip" aria-label="Other proposals"><span></span><a class="up" href="#overview"><span class="k">All three trips</span></a><a class="next" href="#trip-2"><span class="k">Next</span><span class="t">A Week in Paris</span></a></nav>
+  </div>
+</section>
+<section class="view trip" id="trip-2" data-view data-title="A Week in Paris – Itinerary proposals for Aurora" aria-labelledby="t2-title">
+  <header class="cover"><img src="photos/paris-pont-des-arts-1200.jpg" srcset="photos/paris-pont-des-arts-1200.jpg 1200w, photos/paris-pont-des-arts-2400.jpg 2400w" sizes="100vw" alt="" style="object-position:center 42%" loading="eager" decoding="async">
+    <div class="cover-mid"><p class="cover-num" aria-hidden="true">2</p><span class="cover-rule" aria-hidden="true"></span>
+      <h2 id="t2-title">A Week in Paris</h2><p class="stand">Prepared for a New York couple in their thirties who already know Paris well, for seven nights in fall 2027.</p></div>
+    <p class="cover-foot">10–17 October 2027, 7 nights</p>
+  </header>
+  <div class="body">
+    <section class="block rv" id="t2-what-we-heard"><h3>What we heard</h3><ul class="brief"><li>You&#39;ve done Paris properly: the Eiffel Tower, a stay at the Crillon, dinner at Septime.</li><li>You want to be surprised: &quot;less itinerary, more a sense of living there.&quot;</li><li>Room to breathe, but you want to hear about anything genuinely unmissable or off the beaten path.</li><li>It must still feel incredibly luxurious.</li></ul><p class="col">Since you can book any suite in the world, the thing worth arranging is the feeling of belonging somewhere for a week, with a neighbourhood that gets to know you, tables the locals fight for and a few doors that are normally closed.</p></section><section class="block rv" id="t2-the-idea"><h3>The idea</h3><p class="col">We&#39;d set up your Paris household before you land, in a neighbourhood you don&#39;t know yet, with your own café, baker, cheesemonger and florist. A driver is on call for evenings and days out, and mornings are on foot. Each day has one main plan and most nights one great dinner, and everything else is optional.</p></section><figure class="frame rv"><img src="photos/paris-facades-1200.jpg" srcset="photos/paris-facades-1200.jpg 1200w, photos/paris-facades-2400.jpg 2400w" sizes="(min-width: 1160px) 1120px, 100vw" alt="" style="object-position:center 40%" loading="lazy" decoding="async"></figure><section class="block rv" id="t2-when-to-go"><h3>When to go</h3><p class="col">We&#39;d suggest Sunday 10 to Sunday 17 October 2027. Fashion Week and the Prix de l&#39;Arc have just finished, so the best rooms and tables are easier to get, game and the first white truffles are on the menus, the parks are turning, and it&#39;s still light until around 7 p.m. If one of these matters more to you, the week can move:</p><h4 class="lbl">If you'd rather</h4><div class="options three"><article class="option"><p class="name">Golden September</p><p class="eyebrow">12–19 Sep</p><p class="kv"><span class="kv-label">What you gain</span>Warm evenings on terraces. European Heritage Days (18–19 Sep) open buildings that are closed the rest of the year, and Vaux-le-Vicomte is lit by candles on Saturday nights.</p><p class="kv"><span class="kv-label">What you trade</span>A busier city</p></article><article class="option"><p class="name">Art week</p><p class="eyebrow">18–25 Oct</p><p class="kv"><span class="kv-label">What you gain</span><a href="https://www.artbasel.com/paris" target="_blank" rel="noopener">Art Basel Paris</a> at the Grand Palais (22–24 Oct) and the private views and dinners around it</p><p class="kv"><span class="kv-label">What you trade</span>Peak rates, and the art world at every table</p></article><article class="option"><p class="name">Late autumn</p><p class="eyebrow">7–14 Nov</p><p class="kv"><span class="kv-label">What you gain</span><a href="https://www.parisphoto.com/" target="_blank" rel="noopener">Paris Photo</a> (11–14 Nov), quiet streets, long dinners by the fire</p><p class="kv"><span class="kv-label">What you trade</span>Short days and more rain</p></article></div></section><section class="block rv" id="t2-where-you-ll-stay"><h3>Where you&#39;ll stay</h3><p class="lead">You&#39;ve already done the grand palace on Place de la Concorde, so each of these is a different way of living in Paris.</p><div class="stays"><article class="stay is-pick"><p class="eyebrow">Place du Trocadéro, 16th</p><p class="name"><strong><a href="https://www.lareserve-paris.com/en/" target="_blank" rel="noopener">La Réserve Paris Apartments</a></strong> (our pick)</p><p class="why">The closest you&#39;ll get to living in Paris without giving up palace service. A 140–300 m² apartment comes with a butler, a housekeeper and a concierge, plus the spa and pool at La Réserve&#39;s hotel and a table at its three-star Le Gabriel. The 16th is the part of Paris most visitors skip, with quiet streets, the Président-Wilson market a short walk away, and a chef to cook at home on your nights in.</p><p class="kv"><span class="kv-label">The trade-off</span>Place du Trocadéro is busy with visitors by day, but the streets behind it aren&#39;t. Your evenings happen 10–15 minutes away by car.</p></article><article class="stay"><p class="eyebrow">Saint-Germain, 6th</p><p class="name"><strong><a href="https://www.mandarinoriental.com/en/paris/lutetia" target="_blank" rel="noopener">Mandarin Oriental Lutetia</a></strong></p><p class="why">After the Crillon on the Right Bank, this is the Left Bank version. Le Bon Marché and La Grande Épicerie are across the street, the Luxembourg Gardens are your morning run, and galleries line the rue de Seine. Under Mandarin Oriental since April 2025, with a 17 m pool in the Akasha spa.</p><p class="kv"><span class="kv-label">The trade-off</span>It&#39;s a 184-room palace, so the service is superb but it&#39;s less intimate.</p></article><article class="stay"><p class="eyebrow">Rue Saint-Roch, 1st</p><p class="name"><strong><a href="https://guide.michelin.com/en/hotels-stays/paris/hotel-chateau-voltaire-12477" target="_blank" rel="noopener">Château Voltaire</a></strong></p><p class="why">Zadig &amp; Voltaire founder Thierry Gillier&#39;s 32-room hotel feels like a stylish friend&#39;s house. It has a rooftop terrace planted by Louis Benech and sits a few steps from the Tuileries and the Palais-Royal.</p><p class="kv"><span class="kv-label">The trade-off</span>Smaller and less serviced than a palace, so we book a trainer and spa treatments nearby.</p></article></div><p class="col">One to watch: <a href="https://www.maybourne.com/en/about-us/press-releases/the-maybourne-saint-germain" target="_blank" rel="noopener">The Maybourne Saint-Germain</a>, from the group behind Claridge&#39;s and The Connaught, is due to open in 2027 with a 30 m rooftop pool. If it opens before your dates, we&#39;ll go and see it for you.</p></section><section class="block rv" id="t2-the-week"><h3>The week</h3><p class="lead">One main plan a day and a great dinner most nights, with one day left completely free.</p><ol class="days"><li class="day"><p class="day-when">Sun 10 Oct</p><p class="day-where">Land softly</p><p class="day-what">Overnight from New York, and driven in by mid-morning to an apartment set up your way. A nap, then a walk along the Seine at golden hour. Dinner at home, cooked by a chef.</p></li><li class="day"><p class="day-when">Mon 11 Oct</p><p class="day-where">The neighbourhood</p><p class="day-what">Morning laps at Molitor. Your host introduces you to your baker, cheesemonger and wine merchant. Evening: the Hôtel de la Marine after hours, then supper wherever you like.</p></li><li class="day"><p class="day-when">Tue 12 Oct</p><p class="day-where">Couture embroidery</p><p class="day-what">A private session at École Lesage in le19M, with the embroiderers behind Paris haute couture. Evening: Table – Bruno Verjus.</p></li><li class="day"><p class="day-when">Wed 13 Oct</p><p class="day-where">Market morning</p><p class="day-what">The Président-Wilson market with a chef, who then cooks lunch at home. Afternoon in the Haut-Marais galleries and tea at Ogata. Dinner at Le Clarence.</p></li><li class="day"><p class="day-when">Thu 14 Oct</p><p class="day-where">Nothing booked</p><p class="day-what">A day to get lost on purpose. Dinner wherever it ends: your neighbourhood bistro always has a table.</p></li><li class="day"><p class="day-when">Fri 15 Oct</p><p class="day-where">A day in the country</p><p class="day-what">Driven an hour south to Le Doyenné for a long lunch from its kitchen garden. Stay the night in one of its rooms, or come home.</p></li><li class="day"><p class="day-when">Sat 16 Oct</p><p class="day-where">Old things and new art</p><p class="day-what">Saint-Ouen&#39;s flea market with a dealer who knows the stalls. Late afternoon at the new Fondation Cartier, then dinner at Anne-Sophie Pic&#39;s restaurant inside it.</p></li><li class="day"><p class="day-when">Sun 17 Oct</p><p class="day-where">Leave, or stay at Versailles</p><p class="day-what">Fly home, or add one night at Le Grand Contrôle inside the grounds of Versailles.</p></li></ol><p class="col">Dinners are planned around each restaurant&#39;s opening days. Table and several other top kitchens close at weekends, which is why the big dinners are midweek.</p></section><figure class="frame rv"><img src="photos/paris-riverfront-night-1200.jpg" srcset="photos/paris-riverfront-night-1200.jpg 1200w, photos/paris-riverfront-night-2400.jpg 2400w" sizes="(min-width: 1160px) 1120px, 100vw" alt="" style="object-position:center 60%" loading="lazy" decoding="async"></figure><section class="block rv" id="t2-five-restaurants-you-probably-haven-t-been-to"><h3>Five restaurants you probably haven&#39;t been to</h3><ol class="restaurants"><li><span class="r-num" aria-hidden="true">1</span><p><strong><a href="https://guide.michelin.com/us/en/ile-de-france/paris/restaurant/table-bruno-verjus" target="_blank" rel="noopener">Table – Bruno Verjus</a></strong>, 12th (two Michelin stars). If you liked Septime, this is where we&#39;d send you next. You eat at a counter, the chef is self-taught and the produce is exceptional. It&#39;s only open Tuesday to Friday.</p></li><li><span class="r-num" aria-hidden="true">2</span><p><strong><a href="https://guide.michelin.com/us/en/ile-de-france/paris/restaurant/le-clarence" target="_blank" rel="noopener">Le Clarence</a></strong>, 8th (two stars). Dinner in a private mansion owned by the family behind Château Haut-Brion. Andrea Capasso has run the kitchen since late 2025 and kept both stars.</p></li><li><span class="r-num" aria-hidden="true">3</span><p><strong><a href="https://guide.michelin.com/en/ile-de-france/saint-vrain/restaurant/le-doyenne" target="_blank" rel="noopener">Le Doyenné</a></strong>, Saint-Vrain, about an hour south. Two Australian chefs, James Henry and Shaun Kelly, cook from their own kitchen garden on a 19th-century estate, and there are rooms if you want to stay over.</p></li><li><span class="r-num" aria-hidden="true">4</span><p><strong><a href="https://ogata.com/paris/en/" target="_blank" rel="noopener">Ogata</a></strong>, Haut-Marais. The designer Shinichiro Ogata has put a kaiseki restaurant, a tea salon and a sweet shop inside a Marais mansion, and you&#39;d never know it was there from the street.</p></li><li><span class="r-num" aria-hidden="true">5</span><p><strong><a href="https://www.fondationcartier.com/en/practical-information/spaces/the-restaurant" target="_blank" rel="noopener">Anne-Sophie Pic at the Fondation Cartier</a></strong>, Palais-Royal, opened in September 2026. The three-star chef from Valence now has a restaurant inside Jean Nouvel&#39;s new building for the Fondation Cartier.</p></li></ol></section><section class="block rv" id="t2-a-few-things-you-wouldn-t-find-on-your-own"><h3>A few things you wouldn&#39;t find on your own</h3><ul class="bullets"><li>A private embroidery session at <a href="https://ecolelesage.com/en/" target="_blank" rel="noopener">École Lesage</a>, in Chanel&#39;s le19M building in the 19th, with the embroiderers who work for the couture houses. You go home with something you stitched yourself.</li><li>The <a href="https://www.hotel-de-la-marine.paris/en/privatisation" target="_blank" rel="noopener">Hôtel de la Marine</a> after hours. It faces the Crillon across the rue Royale, so having stayed in one, you get to walk through the other&#39;s 18th-century rooms once the public has gone.</li><li>The <a href="https://arts-forains.com/" target="_blank" rel="noopener">Musée des Arts Forains</a>, a collection of 19th-century fairground rides that still work, set in Bercy&#39;s old wine warehouses. It only opens by reservation, and we&#39;d ask for a private evening with champagne.</li><li>A morning swim at Molitor, the restored 1929 Art Deco pool where the bikini was first shown in 1946 (non-members get in through a spa booking).</li><li>A night at <a href="https://www.airelles.com/en/destination/chateau-de-versailles-hotel/experiences" target="_blank" rel="noopener">Le Grand Contrôle</a> in the grounds of Versailles. Guests get private visits after closing, the Hall of Mirrors without the crowds, a butler and an electric boat on the Grand Canal.</li><li>Maison de Verre, Pierre Chareau&#39;s 1932 glass house. It&#39;s still a private home and only opens by written request, months ahead, so this one&#39;s a long shot, but we&#39;d ask.</li></ul></section><section class="block rv" id="t2-good-to-know-for-the-fall"><h3>Good to know for the fall</h3><dl class="defs"><div><dt><strong>Weather</strong></dt><dd>Mid-October highs run around 16 °C, with more rain than September. Pack layers and one good coat.</dd></div><div><dt><strong>Fashion Week</strong></dt><dd>It ran 28 Sep–6 Oct in 2026 and fills every good room and table. We stay clear of it unless fashion is your world.</dd></div><div><dt><strong>The 2027 calendar</strong></dt><dd>European Heritage Days 18–19 Sep; Prix de l&#39;Arc de Triomphe 3 Oct; Art Basel Paris 22–24 Oct; <a href="https://www.salon-du-chocolat.com/" target="_blank" rel="noopener">Salon du Chocolat</a> 28 Oct–1 Nov; Paris Photo 11–14 Nov; Beaujolais Nouveau 18 Nov</dd></div><div><dt><strong>Closed until 2030</strong></dt><dd>The Centre Pompidou and the Musée Nissim de Camondo are shut for renovation.</dd></div><div><dt><strong>On the plate</strong></dt><dd>Game, wild mushrooms, the first Alba white truffles, and oysters back on every terrace.</dd></div><div><dt><strong>Toussaint</strong></dt><dd>1 November is a public holiday. The school holidays around it empty the city and close some restaurants for a week.</dd></div><div><dt><strong>Entry</strong></dt><dd>The EU&#39;s <a href="https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en" target="_blank" rel="noopener">Entry/Exit System</a> takes fingerprints and a photo on first entry, so allow extra time at the border. ETIAS has slipped into 2027 with a transition period; we file it for you if it applies.</dd></div></dl></section><section class="block rv" id="t2-logistics"><h3>Logistics</h3><ul class="bullets"><li>For the flight, Air France La Première from JFK to Charles de Gaulle, in the new suites introduced in 2025, with a car between the lounge and the aircraft. If you fly private, Le Bourget is 30–40 minutes from the Trocadéro.</li><li>Before you land, one call to learn your preferences (pillows, coffee, the wine you drink, how you train), and the apartment is stocked and the flowers done. There&#39;s a one-page map of the neighbourhood on the table with your café, baker, cheesemonger, wine merchant, pharmacy, running routes and two bistros that will always find you a table.</li><li>One person to call: a French-speaking, Paris-based Aurora host on WhatsApp, who&#39;s there when you need them and out of the way when you don&#39;t.</li><li>A chauffeur on call for evenings and the day out, and e-bikes or walking for everything else.</li><li>The main dinners are booked firmly. On other nights we use places that will always find you a table, rather than holding seats we might not use.</li><li>Written requests for the private visits (Hôtel de la Marine, Lesage, the Arts Forains, Maison de Verre) go out now, as some take months.</li><li>Trainers and Pilates booked around your schedule, the spa at La Réserve, and running routes along the Seine and through the Bois de Boulogne.</li><li>Everything is settled through Aurora, so no bills come to the table.</li><li>Phone snatching on café terraces and in the Métro is common, and your host will mention the few habits that avoid it.</li></ul></section><section class="block rv" id="t2-questions-before-we-finalise"><h3>Questions before we finalise</h3><p class="lead">The plan works without these answers, but each one would change something.</p><div class="q-wrap"><ol class="questions"><li><span class="q-num" aria-hidden="true">1</span><p class="q-text">Which part of the fall suits you? Mid-September to mid-October has warm evenings, the start of the new season and the Prix de l&#39;Arc. Late October has Art Basel Paris, white truffles and game, but shorter days. Is there an event you&#39;d like in the week, or one to avoid? Fashion Week fills every good hotel and restaurant.</p></li><li><span class="q-num" aria-hidden="true">2</span><p class="q-text">What did you love, or not, about the Crillon and Septime? It tells us whether to lean grand or intimate, and towards tasting menus or counters.</p></li><li><span class="q-num" aria-hidden="true">3</span><p class="q-text">Would you prefer full hotel service, or a private apartment with a house manager and a chef on call?</p></li><li><span class="q-num" aria-hidden="true">4</span><p class="q-text">Which neighbourhoods do you already know well? We&#39;d like to put you somewhere that feels new.</p></li><li><span class="q-num" aria-hidden="true">5</span><p class="q-text">Are you early risers or late nights, and how many big dinners would you like across the seven nights?</p></li><li><span class="q-num" aria-hidden="true">6</span><p class="q-text">What are you most into (art, design, fashion, music, wine or sport)? Is there anything you&#39;d like to find while you&#39;re there, like a piece for home or a particular bottle?</p></li><li><span class="q-num" aria-hidden="true">7</span><p class="q-text">Are there routines we should protect, like training, spa habits or work hours on New York time?</p></li><li><span class="q-num" aria-hidden="true">8</span><p class="q-text">Is there anything to celebrate that week? And would one night outside Paris appeal, or would you rather stay put?</p></li></ol><div class="q-tools"><button type="button" class="text-btn" data-copy aria-live="polite">Copy the questions</button></div></div><p class="col">Plus the practical details: allergies and dislikes, commercial or private flights, and your preferred arrival day.</p></section>
+    <nav class="next-trip" aria-label="Other proposals"><a class="prev" href="#trip-1"><span class="k">Previous</span><span class="t">The Asia-Pacific Journey</span></a><a class="up" href="#overview"><span class="k">All three trips</span></a><a class="next" href="#trip-3"><span class="k">Next</span><span class="t">The Alpine Winter Expedition</span></a></nav>
+  </div>
+</section>
+<section class="view trip" id="trip-3" data-view data-title="The Alpine Winter Expedition – Itinerary proposals for Aurora" aria-labelledby="t3-title">
+  <header class="cover"><img src="photos/alps-chalets-night-1200.jpg" srcset="photos/alps-chalets-night-1200.jpg 1200w, photos/alps-chalets-night-2400.jpg 2400w" sizes="100vw" alt="" style="object-position:center 64%" loading="eager" decoding="async">
+    <div class="cover-mid"><p class="cover-num" aria-hidden="true">3</p><span class="cover-rule" aria-hidden="true"></span>
+      <h2 id="t3-title">The Alpine Winter Expedition</h2><p class="stand">Prepared for a London family of five, all advanced skiers, with children aged 10, 13 and 16 (about 11, 14 and 17 by Christmas 2027).</p></div>
+    <p class="cover-foot">17–26 December 2027, 9 nights</p>
+  </header>
+  <div class="body">
+    <section class="block rv" id="t3-what-we-heard"><h3>What we heard</h3><ul class="brief"><li>You ski Europe regularly and want something new: skiing, wellness and festive downtime in one trip.</li><li>Switzerland and Austria are on your mind, but you&#39;re &quot;open to surprises.&quot;</li><li>&quot;Beautiful and family-oriented,&quot; with no logistics stress.</li><li>At least one day off skis: something cultural, or a private family dinner.</li></ul><p class="col">Three advanced skiers aged 10 to 16 need serious terrain, and your eldest will want some independence. Christmas should feel like Christmas rather than a ski week with a tree in the lobby, and the boots, passes, presents and transfers should all just be taken care of.</p></section><section class="block rv" id="t3-our-recommendation"><h3>Our recommendation</h3><p class="col">Christmas in Lech am Arlberg, with two nights in Zurich first. Lech is a small, very pretty village in the Arlberg, Austria&#39;s largest linked ski area and one of the best places in the Alps for advanced and off-piste skiing. It&#39;s family-focused and low-key, and Austrians do Christmas properly, with Advent markets, carols and a candlelit Christmas Eve.</p><p class="col">We&#39;d start with two nights at The Dolder Grand in Zurich for skating, the Christmas markets and a chocolate workshop, so everyone arrives in the mountains already in holiday mode. The drive from Zurich to Lech takes about two and a half hours.</p><p class="col">A year out is the right time to book Christmas in Lech, because many families rebook next year&#39;s week as they check out. We&#39;d place options this week and confirm the stay by the end of January.</p><h4 class="lbl">The other options we looked at</h4><div class="options"><article class="option is-pick"><p class="name"><strong>Lech, Austria (our pick)</strong></p><p class="kv"><span class="kv-label">For this family</span>Austrian Christmas, family-run five-star hotels, and car-free Oberlech with ski-in, ski-out. <a href="https://www.lechzuers.com/media/36644/download/EN_Lech%20Z%C3%BCrs%20in%20Numbers_2026.pdf" target="_blank" rel="noopener">Ski Arlberg</a> has 302 km of pistes, 200 km of deep-snow runs and Austria&#39;s only heli-skiing. Lech also caps daily skier numbers, so even Christmas week feels uncrowded.</p><p class="kv"><span class="kv-label">Against</span>The village sits at 1,444 m, so early-season snow leans on snowmaking, which Lech has expanded sharply.</p></article><article class="option"><p class="name">Zermatt, Switzerland</p><p class="kv"><span class="kv-label">For this family</span>Glacier skiing up to 3,883 m, lunch in Italy, the Matterhorn. <a href="https://www.riffelalp.com/" target="_blank" rel="noopener">Riffelalp</a> opens in mid-December, with a 35 °C outdoor pool on the mountain.</p><p class="kv"><span class="kv-label">Against</span>Car-free, so it&#39;s train or helicopter from Täsch, and the village is busier and less festive.</p></article><article class="option"><p class="name">St. Moritz, Switzerland</p><p class="kv"><span class="kv-label">For this family</span><a href="https://www.suvrettahouse.ch/en/" target="_blank" rel="noopener">Suvretta House</a> has its own lift to Corviglia, and the Bernina Express makes an easy day trip to Italy.</p><p class="kv"><span class="kv-label">Against</span>Over three hours from Zurich, and the scene is more glamorous than family.</p></article><article class="option"><p class="name">Dolomites, Italy (the surprise)</p><p class="kv"><span class="kv-label">For this family</span><a href="https://www.aman.com/resorts/aman-rosa-alpina" target="_blank" rel="noopener">Aman Rosa Alpina</a> reopened in December 2026, and Alta Badia traditionally hosts men&#39;s World Cup races the week before Christmas.</p><p class="kv"><span class="kv-label">Against</span>Less off-piste, longer transfers from Venice or Innsbruck, and a harder Christmas logistics chain.</p></article></div></section><figure class="frame rv"><img src="photos/alps-skier-powder-1200.jpg" srcset="photos/alps-skier-powder-1200.jpg 1200w, photos/alps-skier-powder-2400.jpg 2400w" sizes="(min-width: 1160px) 1120px, 100vw" alt="" style="object-position:center 40%" loading="lazy" decoding="async"></figure><section class="block rv" id="t3-getting-there"><h3>Getting there</h3><p class="col">Nine nights, from Friday 17 to Sunday 26 December 2027, with two in Zurich and seven in Lech. Christmas Day falls on a Saturday that year, so you&#39;d be in Lech from Sunday to Sunday and home on Boxing Day. We&#39;ve assumed school ends by Thursday 16 December, and we&#39;ll confirm all three children&#39;s dates first.</p><div class="legs"><article class="leg"><p class="name">London → Zurich, Fri 17 Dec</p><p class="kv"><span class="kv-label">How</span>British Airways or SWISS from London City, the closest airport to central London. Flying private, St. Gallen-Altenrhein is 100 km from Lech.</p><p class="kv"><span class="kv-label">Time</span>About 1 h 30</p></article><article class="leg"><p class="name">Zurich Airport → The Dolder Grand</p><p class="kv"><span class="kv-label">How</span>Private car</p><p class="kv"><span class="kv-label">Time</span>About 20 min</p></article><article class="leg"><p class="name">Zurich → Lech, Sun 19 Dec</p><p class="kv"><span class="kv-label">How</span>A private Mercedes V-Class, plus a second van for skis, bags and presents. The route runs 200 km via Bludenz and Langen and avoids the Arlberg tunnel.</p><p class="kv"><span class="kv-label">Time</span>About 2 h 30</p></article><article class="leg"><p class="name">Lech → Zurich → London, Sun 26 Dec</p><p class="kv"><span class="kv-label">How</span>The same in reverse, with an afternoon flight home</p><p class="kv"><span class="kv-label">Time</span>About 4 h door to gate</p></article></div><ul class="bullets"><li>We&#39;d drive on the Sunday, because on winter Saturdays Vorarlberg <a href="https://www.adac.de/news/reise-fahrverbote-vorarlberg/" target="_blank" rel="noopener">closes motorway exits</a> near Langen and meters traffic through the Klostertal. Guests with a booking confirmation are let through, but a Sunday changeover avoids the queues altogether.</li><li>If you stay in a chalet in Oberlech, which is <a href="https://www.skiarlberg.at/en/lech-zuers/getting-here-parking/oberlech" target="_blank" rel="noopener">car-free in winter</a>, you ride the cable car up, and your bags are handed over at its underground station and delivered to the door through the village&#39;s tunnels.</li></ul><h4 class="lbl">Two nights in Zurich first</h4><ul class="bullets"><li>The Dolder Grand sits above the city, with Zurich&#39;s big <a href="https://doldereisundbad.ch/eisbahn/" target="_blank" rel="noopener">open-air ice rink</a> right next door.</li><li><a href="https://www.bellevuenoel.ch/" target="_blank" rel="noopener">Bellevue Noël</a>, the Christmas market on Sechseläutenplatz, runs until just before Christmas and has a fondue chalet. There&#39;s another market, Polarzauber, inside the main station, and the <a href="https://www.singingchristmastree.ch/" target="_blank" rel="noopener">Singing Christmas Tree</a> has choirs from 17:30 on weekdays.</li><li>A chocolate workshop at the <a href="https://www.lindt-home-of-chocolate.com/" target="_blank" rel="noopener">Lindt Home of Chocolate</a> in Kilchberg, 20 minutes away, where each of the kids makes their own bar.</li><li>Dinner at <a href="https://www.kronenhalle.com/" target="_blank" rel="noopener">Kronenhalle</a>, the old Zurich brasserie with Chagall, Miró and Picasso on the walls.</li><li>On the drive to Lech, if the kids are up for it, lunch at Lindau&#39;s <a href="https://www.lindau.de/en/experience-lindau/events/lindaus-harbour-christmas/" target="_blank" rel="noopener">harbour Christmas market</a> on Lake Constance, which is usually in its final weekend.</li></ul></section><section class="block rv" id="t3-where-you-ll-stay"><h3>Where you&#39;ll stay</h3><p class="col">A hotel gives you Christmas Eve among other families, and friends for the children on the slopes. A chalet gives you your own tree and table, with staff who disappear when you want them to. We&#39;d place options on Almhof Schneider and Überhaus while you choose. Chalet Aurelio is prepaid in full, with free cancellation until 60 days before arrival.</p><h4 class="lbl">Hotels</h4><div class="stays"><article class="stay"><p class="name"><a href="https://www.almhof.at/en/" target="_blank" rel="noopener">Almhof Schneider</a> (ski-in, ski-out)</p><p class="why">Family-run since 1929, with <a href="https://guide.michelin.com/gb/en/hotels-stays/lech-am-arlberg/hotel-almhof-schneider-13955" target="_blank" rel="noopener">two Michelin Keys</a>. It has 52 rooms and an indoor pool and spa, and you click into your skis at the door.</p><p class="kv"><span class="kv-label">Worth knowing</span>Our first choice for a hotel Christmas</p></article><article class="stay"><p class="name"><a href="https://www.postlech.com/en/" target="_blank" rel="noopener">Post Lech</a> (village centre)</p><p class="why">The festive heart of Lech, run by the Moosbrugger family since 1937. Its 15 m outdoor pool is heated all year, so you swim under falling snow, and the Jägerstube holds three Gault&amp;Millau toques. The lifts are about five minutes&#39; walk away.</p><p class="kv"><span class="kv-label">Worth knowing</span>2026/27 rates from about €1,350 a night for a room and €3,770 for a suite</p></article></div><h4 class="lbl">Chalets</h4><div class="stays"><article class="stay"><p class="name"><strong>Überhaus</strong>, Oberlech</p><p class="why">The right size for five, with five bedrooms, ski-in and ski-out in car-free Oberlech, a hot tub, sauna, hammam, gym and cinema, plus a chef, hosts and a ski butler. Six dinners and an open bar are included.</p><p class="kv"><span class="kv-label">Christmas week</span>From €200,000 at 2026/27 rates</p></article><article class="stay"><p class="name"><a href="https://www.aureliolech.com/en/chalet-alpen-lech/" target="_blank" rel="noopener">Chalet Aurelio</a>, Lech</p><p class="why">Complete privacy, backed by a five-star hotel. It is run by the Aurelio and has 1,500 m², a private spa with an indoor pool, its own butler and its own kitchen team. With eight bedrooms, grandparents or friends can join.</p><p class="kv"><span class="kv-label">Christmas week</span>Priced by the day on request; prepaid in full, free cancellation until 60 days out</p></article></div><p class="col">If the wider family comes too, Chalet N in Oberlech is the Arlberg&#39;s grandest, sleeping up to 22, from €550,000 for Christmas week at 2026/27 rates.</p></section><section class="block rv" id="t3-the-week"><h3>The week</h3><ol class="days"><li class="day"><p class="day-when">Fri 17 Dec</p><p class="day-where">London → Zurich</p><p class="day-what">Morning flight from London City. Skating on the Dolder rink after lunch, then Bellevue Noël and the Singing Christmas Tree at dusk. Dinner at Kronenhalle.</p></li><li class="day"><p class="day-when">Sat 18 Dec</p><p class="day-where">Zurich</p><p class="day-what">A chocolate workshop at Lindt in Kilchberg. Afternoon in the Dolder spa (ages 12 and over) or back on the ice. Early night before the mountains.</p></li><li class="day"><p class="day-when">Sun 19 Dec</p><p class="day-where">Zurich → Lech</p><p class="day-what">The drive to Lech, with lunch at Lindau&#39;s harbour Christmas market if you like. Boot-fitting at Sporthaus Strolz, outfitting Lech skiers since 1921, then settle in.</p></li><li class="day"><p class="day-when">Mon 20 Dec</p><p class="day-where">Lech</p><p class="day-what">First day with private instructors: warm-up runs, then the Weißer Ring, a 22 km circuit, as a family. Spa from four.</p></li><li class="day"><p class="day-when">Tue 21 Dec</p><p class="day-where">Lech</p><p class="day-what">The big-mountain day. The two older children ski off-piste with a state-certified guide, or take a heli-ski drop if snow allows. The youngest and one parent work the steepest pistes with their instructor. At sunset, a private session in James Turrell&#39;s <a href="https://www.lechzuers.com/en/culture-and-lifestyle/culture/skyspace-lech/faq-zum-skyspace-lech" target="_blank" rel="noopener">Skyspace</a> above Oberlech.</p></li><li class="day"><p class="day-when">Wed 22 Dec</p><p class="day-where">Off skis</p><p class="day-what">If the avalanche forecast is clear, a drive to Feldkirch&#39;s medieval old town, its castle and its Christmas market, then Vaduz in Liechtenstein for a souvenir passport stamp and, for the parents, a tasting in the Prince&#39;s <a href="https://www.hofkellerei.li/de/events/hofkellerei-vaduz.html" target="_blank" rel="noopener">wine cellars</a>. Evening: a horse-drawn sleigh to dinner in Zug, the hamlet just up the valley.</p></li><li class="day"><p class="day-when">Thu 23 Dec</p><p class="day-where">Lech</p><p class="day-what">The <a href="https://www.lechzuers.com/media/36644/download/EN_Lech%20Z%C3%BCrs%20in%20Numbers_2026.pdf" target="_blank" rel="noopener">Run of Fame</a>, 85 km across the whole Arlberg, out to St. Anton and back, for whoever has the legs, and a gentler day for anyone who doesn&#39;t. If weather grounded Tuesday&#39;s heli drop, it moves here.</p></li><li class="day"><p class="day-when">Fri 24 Dec</p><p class="day-where">Christmas Eve</p><p class="day-what">A morning on the slopes, then a slow afternoon of wrapping and the ice rink on Rüfiplatz. Christmas Eve dinner, privately at the chalet or at the hotel. Austrian children open their presents tonight, so you choose: tonight or tomorrow.</p></li><li class="day"><p class="day-when">Sat 25 Dec</p><p class="day-where">Christmas Day</p><p class="day-what">Stockings and presents, then a late morning on the snow. Father Christmas usually calls in at Zürs in the afternoon. Evening: the private family dinner, with a mountain hut to yourselves after the lifts close, reached by snowcat.</p></li><li class="day"><p class="day-when">Sun 26 Dec</p><p class="day-where">Lech → London</p><p class="day-what">Boxing Day breakfast, the drive to Zurich, and an afternoon flight home.</p></li></ol></section><figure class="frame rv"><img src="photos/christmas-market-1200.jpg" srcset="photos/christmas-market-1200.jpg 1200w, photos/christmas-market-2400.jpg 2400w" sizes="(min-width: 1160px) 1120px, 100vw" alt="" style="object-position:center" loading="lazy" decoding="async"></figure><section class="block rv" id="t3-beyond-skiing"><h3>Beyond skiing</h3><h4 class="lbl">Wellness</h4><ul class="bullets"><li>Spa from four each afternoon (pool, sauna, cold plunge), a sports massage for everyone midweek, and a physio on call for old injuries.</li><li>Yoga or mobility for the parents before the lifts open.</li><li>If you&#39;re happy to share Oura or WHOOP data, we&#39;ll check recovery each morning and plan the day around it, saving the big-mountain days for after a good night&#39;s sleep.</li></ul><h4 class="lbl">Christmas</h4><ul class="bullets"><li>The tree is up and dressed before you arrive, stockings hung and an Advent calendar waiting.</li><li>Presents are bought and wrapped in Lech from your list, so nothing has to cross a customs border in December.</li><li>In Austria, presents are opened on Christmas Eve, so it&#39;s up to you which tradition to follow.</li><li>Small rituals between ski days, like the ice rink on Rüfiplatz, a sleigh to Zug and Father Christmas in Zürs on Christmas afternoon (if the youngest is still a believer).</li></ul><h4 class="lbl">For the kids</h4><ul class="bullets"><li>A heli drop with Austria&#39;s only <a href="https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/heliskiing-heliboarding" target="_blank" rel="noopener">heli-skiing</a>, landing on the Mehlsack (2,652 m) or the Schneetäli (2,450 m). Each flight takes three guests plus a guide, so the two older children go with a parent, snow and weather permitting.</li><li>James Turrell&#39;s Skyspace on the Tannegg, 1,780 m up, at sunset, when the sky changes colour above you. We&#39;d book a private session (€450); there&#39;s also a public tour in English on Tuesdays.</li><li>The Run of Fame, 85 km in a day, which they&#39;ll be talking about at school in January.</li><li>Christmas night in a mountain hut, just the five of you, after the last skiers have gone.</li></ul></section><section class="block rv" id="t3-operational-notes"><h3>Operational notes</h3><h4 class="lbl">Timing</h4><ul class="bullets"><li><a href="https://www.skiarlberg.at/en/lech-zuers/tickets-season-times/prices-tickets-winter" target="_blank" rel="noopener">Ski Arlberg</a> week passes are bought in advance, so a sold-out day never turns you away. The two younger children go on the child rate and the eldest on the youth rate.</li><li>Christmas weeks at Skischule Lech <a href="https://www.lechzuers.com/en/magazin/skifahren-in-lech-zuers" target="_blank" rel="noopener">fill early</a>, so we&#39;d book the same two instructors for the whole week by September (with free cancellation up to 14 days out).</li><li>Heli-skiing only runs on weekdays, with no flights at weekends or on public holidays, which leaves 20–24 December. We&#39;d hold Tuesday, with Thursday as the backup, so Wednesday stays free.</li><li>The Skyspace is closed on Mondays, and Lindau&#39;s harbour market is usually in its final weekend when we pass through.</li></ul><h4 class="lbl">Traffic</h4><ul class="bullets"><li>Winter tyres are compulsory from November to April, and chains ride in the car. The driver handles the Swiss and Austrian vignettes.</li></ul><h4 class="lbl">Festive lead times</h4><ol class="steps"><li><p class="step-when">December 2026</p><p class="step-what">Options on a hotel and a chalet, with returning-guest waitlists as backup</p></li><li><p class="step-when">By the end of January 2027</p><p class="step-what">The stay confirmed. Chalet Aurelio stays free to cancel until 60 days out.</p></li><li><p class="step-when">Spring 2027</p><p class="step-what">London City–Zurich flights and private transfers</p></li><li><p class="step-when">By September 2027</p><p class="step-what">Private instructors and the mountain guide, the same team all week</p></li><li><p class="step-when">October 2027</p><p class="step-what">Christmas Eve dinner, the private hut, the sleigh, the Skyspace session, and your gift list</p></li><li><p class="step-when">Early December 2027</p><p class="step-what">Passports checked, ski passes bought, ETIAS filed if it&#39;s in force</p></li></ol><h4 class="lbl">Entry</h4><ul class="bullets"><li>UK passports must be under 10 years old on the day you enter Switzerland or Austria, and valid for three months after you leave. We&#39;d check all five at booking, since renewals can take weeks.</li><li>The EU&#39;s Entry/Exit System has been running at Zurich since November 2025, which means fingerprints and a photo for the parents and the two older children (<a href="https://www.gov.uk/foreign-travel-advice/switzerland/entry-requirements" target="_blank" rel="noopener">under-12s aren&#39;t fingerprinted</a>). ETIAS is due to start during 2027, and if it&#39;s in force by December we&#39;ll file it for all five.</li></ul></section><section class="block rv" id="t3-challenges-and-how-we-d-handle-them"><h3>Challenges and how we&#39;d handle them</h3><div class="flags-tools"><button type="button" class="text-btn" data-toggle-all aria-expanded="false">Open all</button></div><div class="flags"><details class="flag"><summary>Availability.</summary><div class="flag-body"><p>Christmas in Lech sells out early, and many families rebook next year&#39;s week as they check out.</p><p class="kv flag-fix"><span class="kv-label">How we solve it</span>Options go out this week and the stay is confirmed by the end of January. If Lech itself is full, we widen to Zürs, Oberlech and St. Christoph, all on the same lift pass, before changing resort.</p></div></details><details class="flag"><summary>The road in.</summary><div class="flag-body"><p>The <a href="https://lechzuers.com/en/arriving" target="_blank" rel="noopener">Flexen road</a> is kept open all winter, but avalanche danger can close it. It closed overnight in February 2026, and Lech was cut off in January 2018.</p><p class="kv flag-fix"><span class="kv-label">How we solve it</span>We watch the avalanche bulletin from 72 hours out and arrive ahead of any storm. If the road shuts, we fly you in as soon as visibility allows.</p></div></details><details class="flag"><summary>Thin early snow.</summary><div class="flag-body"><p>December can start lean at 1,444 m.</p><p class="kv flag-fix"><span class="kv-label">How we solve it</span>Higher terrain in Zürs and on the Valluga (2,811 m), Lech&#39;s <a href="https://www.vol.at/warum-lech-jetzt-deutlich-mehr-kunstschnee-produziert/10143536" target="_blank" rel="noopener">sharply expanded snowmaking</a>, and the non-ski day moved to the worst-weather day.</p></div></details><details class="flag"><summary>Christmas Eve closures.</summary><div class="flag-body"><p>Most Austrian restaurants close that evening.</p><p class="kv flag-fix"><span class="kv-label">How we solve it</span>The chalet chef or the hotel&#39;s Christmas Eve dinner is booked in October, with the menu agreed in advance: turkey or Austrian.</p></div></details><details class="flag"><summary>Off-piste safety.</summary><div class="flag-body"><p>Helmets aren&#39;t compulsory in Vorarlberg, and off-piste skiing is at your own risk.</p><p class="kv flag-fix"><span class="kv-label">How we solve it</span>Helmets for everyone, airbag packs and transceivers, a state-certified guide for anything off-piste, and insurance confirmed to cover guided off-piste and heli-skiing.</p></div></details><details class="flag"><summary>Your eldest&#39;s independence.</summary><div class="flag-body"><p class="kv flag-fix"><span class="kv-label">How we solve it</span>Some independence within limits: skiing with the guide rather than alone, shared locations, agreed meeting points, and a local SIM.</p></div></details><details class="flag"><summary>Gifts across borders.</summary><div class="flag-body"><p>Since Brexit, parcels from the UK to Austria clear EU customs and can stall in December.</p><p class="kv flag-fix"><span class="kv-label">How we solve it</span>We buy and wrap in Lech from your list, so nothing ships.</p></div></details><details class="flag"><summary>The Zurich spa is 12+.</summary><div class="flag-body"><p>The Dolder Grand&#39;s spa doesn&#39;t admit under-12s, so the youngest can&#39;t join.</p><p class="kv flag-fix"><span class="kv-label">How we solve it</span>We time spa sessions for when the youngest is on the ice or in the chocolate workshop.</p></div></details><details class="flag"><summary>Snow delays at Zurich.</summary><div class="flag-body"><p class="kv flag-fix"><span class="kv-label">How we solve it</span>Afternoon flights home, flexible tickets, and a private jet from St. Gallen-Altenrhein as the fallback.</p></div></details></div></section><section class="block rv" id="t3-questions-before-we-book"><h3>Questions before we book</h3><div class="q-wrap"><ol class="questions"><li><span class="q-num" aria-hidden="true">1</span><p class="q-text">Where have you skied over the last few winters, and what did you love or miss? It confirms the Arlberg is new to you and helps us plan the terrain.</p></li><li><span class="q-num" aria-hidden="true">2</span><p class="q-text">When does each child break up from school? It decides whether Zurich fits before Christmas or moves to the end.</p></li><li><span class="q-num" aria-hidden="true">3</span><p class="q-text">Hotel or chalet? A hotel gives you a Christmas Eve dinner with other families around, and a chalet gives you your own tree, your own table and complete privacy.</p></li><li><span class="q-num" aria-hidden="true">4</span><p class="q-text">How does your family do Christmas (Eve or Day for the main meal, church, stockings, crackers)? Does your youngest still believe in Father Christmas?</p></li><li><span class="q-num" aria-hidden="true">5</span><p class="q-text">Shall we buy and wrap the presents locally, so nothing has to go through customs in December?</p></li><li><span class="q-num" aria-hidden="true">6</span><p class="q-text">Has anyone skied with a mountain guide or done avalanche training, and do you own airbag packs? How much independence does your eldest have on the mountain?</p></li><li><span class="q-num" aria-hidden="true">7</span><p class="q-text">Will you bring your own boots and skis, or rent and have them fitted at Sporthaus Strolz?</p></li><li><span class="q-num" aria-hidden="true">8</span><p class="q-text">Would anyone like massage, yoga or physio for old injuries, and is there anything for the children?</p></li><li><span class="q-num" aria-hidden="true">9</span><p class="q-text">Is anyone else coming, like grandparents, friends or a nanny? It changes the rooms we hold. And are there any dietary needs?</p></li></ol><div class="q-tools"><button type="button" class="text-btn" data-copy aria-live="polite">Copy the questions</button></div></div></section>
+    <nav class="next-trip" aria-label="Other proposals"><a class="prev" href="#trip-2"><span class="k">Previous</span><span class="t">A Week in Paris</span></a><a class="up" href="#overview"><span class="k">All three trips</span></a><span></span></nav>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <p>Itinerary proposals for Aurora</p>
+  <a href="itinerary-proposals.pdf" download>Download the PDF</a>
+</footer>
+<script>
+(function () {
+  var doc = document.documentElement;
+  var views = [].slice.call(document.querySelectorAll('[data-view]'));
+  var tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
+  var bar = document.querySelector('.bar');
+  var prog = document.querySelector('.progress span');
+  var btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu');
+  var tocs = [].slice.call(menu.querySelectorAll('[data-toc]'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var active = null;
+  var ticking = false;
+
+  // jump without the smooth-scroll animation (used when switching proposals)
+  function jump(fn) {
+    var prev = doc.style.scrollBehavior;
+    doc.style.scrollBehavior = 'auto';
+    fn();
+    doc.style.scrollBehavior = prev;
+  }
+  function isOpen() { return !menu.hidden; }
+
+  // the bar is clear over the cover photograph and solid once you scroll past it
+  function frame() {
+    ticking = false;
+    if (!active) return;
+    var hero = active.querySelector('.cover, .tri');
+    var solid = isOpen() || !hero || hero.getBoundingClientRect().bottom <= bar.offsetHeight;
+    bar.classList.toggle('solid', solid);
+    if (active.id === 'overview') return;
+    var span = active.offsetHeight - window.innerHeight;
+    var p = span > 0 ? (window.scrollY - active.offsetTop) / span : 1;
+    prog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)) + ')';
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(frame); }
+  }
+
+  var io = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px' }) : null;
+  function reveal(view) {
+    [].forEach.call(view.querySelectorAll('.rv:not(.in)'), function (el) {
+      if (io) io.observe(el); else el.classList.add('in');
+    });
+  }
+
+  function show(view) {
+    if (view === active) return false;
+    views.forEach(function (v) { v.classList.toggle('is-active', v === view); });
+    tabs.forEach(function (t) {
+      if (t.getAttribute('data-tab') === view.id) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+    tocs.forEach(function (t) { t.hidden = t.getAttribute('data-toc') !== view.id; });
+    document.body.setAttribute('data-view', view.id);
+    if (view.getAttribute('data-title')) document.title = view.getAttribute('data-title');
+    active = view;
+    reveal(view);
+    return true;
+  }
+
+  function openMenu() {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    doc.classList.add('menu-open');
+    frame();
+  }
+  function closeMenu() {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    doc.classList.remove('menu-open');
+    frame();
+  }
+  btn.addEventListener('click', function () { if (isOpen()) closeMenu(); else openMenu(); });
+  menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) closeMenu(); });
+  document.addEventListener('click', function (e) {
+    if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { closeMenu(); btn.focus(); }
+  });
+
+  function route() {
+    var id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }
+    var target = id ? document.getElementById(id) : null;
+    var view = target && target.closest ? target.closest('[data-view]') : null;
+    if (!view) { view = views[0]; target = view; }
+    closeMenu();
+    var changed = show(view);
+    if (target === view) jump(function () { window.scrollTo(0, 0); });
+    else if (changed) jump(function () { target.scrollIntoView(); });
+    frame();
+  }
+
+  // the route: one stop open at a time
+  [].forEach.call(document.querySelectorAll('[data-route]'), function (box) {
+    var stops = [].slice.call(box.querySelectorAll('.stop'));
+    var panels = [].slice.call(box.querySelectorAll('.route-panel'));
+    stops.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        stops.forEach(function (s, j) { s.setAttribute('aria-expanded', String(i === j)); });
+        panels.forEach(function (p, j) { p.classList.toggle('is-active', i === j); });
+      });
+    });
+  });
+
+  // open or close every flag in a group
+  [].forEach.call(document.querySelectorAll('[data-toggle-all]'), function (b) {
+    var items = [].slice.call(b.parentNode.nextElementSibling.querySelectorAll('details'));
+    function allOpen() { return items.every(function (d) { return d.open; }); }
+    function sync() {
+      b.textContent = allOpen() ? 'Close all' : 'Open all';
+      b.setAttribute('aria-expanded', String(allOpen()));
+    }
+    b.addEventListener('click', function () {
+      var open = !allOpen();
+      items.forEach(function (d) { d.open = open; });
+      sync();
+    });
+    items.forEach(function (d) { d.addEventListener('toggle', sync); });
+  });
+
+  // copy a question list as plain text, ready to paste into a reply
+  [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    var label = b.textContent;
+    var list = b.closest('.q-wrap').querySelector('.questions');
+    function done(msg) {
+      b.textContent = msg;
+      window.setTimeout(function () { b.textContent = label; }, 2000);
+    }
+    function fallback(txt) {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok ? 'Copied' : 'Couldn’t copy');
+    }
+    b.addEventListener('click', function () {
+      var txt = [].map.call(list.querySelectorAll('.q-text'), function (p, i) {
+        return (i + 1) + '. ' + p.textContent.replace(/\s+/g, ' ').trim();
+      }).join('\n');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(function () { done('Copied'); }, function () { fallback(txt); });
+      } else {
+        fallback(txt);
+      }
+    });
+  });
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  route();
+})();
+
+</script>
+</body>
+</html>
